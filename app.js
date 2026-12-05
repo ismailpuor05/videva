@@ -1,4 +1,3 @@
-js
 (() => {
 "use strict";
 const $ = s => document.querySelector(s);
