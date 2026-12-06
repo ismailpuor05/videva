@@ -18,6 +18,7 @@ const THEME_FAMILIES = [
 
 const DEFAULT_SETTINGS = {
  themeFamily: "vscode", themeMode: "dark", uiDensity: "spacious",
+ gridCols: "3", sidebarSide: "right", sidebarCollapsed: false,
  autoResume: true, autoNext: true, defaultSpeed: 1, seekStep: 10,
  thumbnails: true, reducedMotion: false, subOffset: 78, subSize: 18, pauseOnNote: true
 };
@@ -27,8 +28,9 @@ const ICONS = {
  pause: `<svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>`,
  sun: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
  moon: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
- starFill: `<svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 5.88 6.5.94-4.7 4.58 1.11 6.48L12 17.32l-5.81 3.06 1.11-6.48-4.7-4.58 6.5-.94z"/></svg>`,
- starEmpty: `<svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2.5 2.9 5.88 6.5.94-4.7 4.58 1.11 6.48L12 17.32l-5.81 3.06 1.11-6.48-4.7-4.58 6.5-.94z"/></svg>`,
+ clockEmpty: `<svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+ clockSaved: `<svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.4 2.4 4.8-5"/></svg>`,
+ newTab: `<svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
  volHigh: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>`,
  volLow: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
  volMute: `<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>`,
@@ -42,13 +44,20 @@ let files = [], subFiles = [], channels = [];
 let activeFile = null, activeUrl = null, activeKey = null;
 let trackUrls = [], activeTracks = [], currentTrackIdx = -1;
 let currentPage = "home", playerOrigin = "home", currentChannelPath = null;
+let homeChipFilter = "all";
 let searchTerm = "", exploreExt = "all", exploreChannel = "all", exploreSort = "name";
 let notesSearchTerm = "", notesChannelFilter = "all", notesSort = "recent";
+let showAllSidebarFolders = false;
 let saveInterval = null, toastTimer = null, hudToastTimer = null, idleTimer = null, nextCountdownTimer = null;
 let showRemainingTime = false, isScrubbing = false, confirmResetState = null;
 let lockedNoteTime = null, loopA = null, loopB = null;
 let vimGWaiting = false, vimGTimer = null;
 let deferredInstallPrompt = null, savedDirHandle = null;
+
+// Cross-tab URL intent (?watch=... or ?folder=...)
+const urlParams = new URLSearchParams(location.search);
+let pendingWatchKey = urlParams.get("watch");
+let pendingFolderPath = urlParams.get("folder");
 
 const posterCache = new Map(), posterQueue = [], queuedKeys = new Set();
 let activeProbes = 0;
@@ -74,7 +83,7 @@ function readState(){
 function saveState(){
  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
  catch{ showToast("فضای ذخیره‌سازی مرورگر پر شده است"); }
- updateGlobalNotesCount();
+ updateGlobalBadges();
 }
 function dataFor(key){
  const it = state.items[key] || (state.items[key] = { time: 0, duration: 0, bookmark: false, last: 0, res: "", notes: [] });
@@ -89,6 +98,10 @@ function extOf(name){ const m = name.match(/\.([^.\/]+)$/); return m ? m[1].toLo
 function channelFromPath(path){ const dirs = path.split("/").filter(Boolean).slice(1, -1); return dirs.length ? dirs.join(" / ") : "ویدئوهای اصلی"; }
 function channelOf(f){ return channelFromPath(relPath(f)); }
 function channelName(path){ return path.split("/").filter(Boolean).pop() || path; }
+function folderInitial(name){
+ const clean = (name || "").replace(/^[\s\u200B-\u200F\u202A-\u202E\uFEFF]+/, "");
+ return (clean.slice(0, 1) || "F").toUpperCase();
+}
 function naturalCmp(a, b){ return a.localeCompare(b, "fa", { numeric: true, sensitivity: "base" }); }
 
 function fmt(n){
@@ -108,11 +121,109 @@ function autoResizeTextarea(el, maxH = 340){
  el.style.height = Math.min(el.scrollHeight, maxH) + "px";
  el.style.overflowY = el.scrollHeight > maxH ? "auto" : "hidden";
 }
-function updateGlobalNotesCount(){
- const total = Object.values(state.items).reduce((sum, it) => sum + (it.notes?.length || 0), 0);
- const badge = $("#navNotesBadge"); badge.textContent = total.toLocaleString("fa-IR"); badge.hidden = total === 0;
- $("#statNotes").textContent = total.toLocaleString("fa-IR");
+
+function updateGlobalBadges(){
+ const notesTotal = Object.values(state.items).reduce((sum, it) => sum + (it.notes?.length || 0), 0);
+ const nb = $("#navNotesBadge"); nb.textContent = notesTotal.toLocaleString("fa-IR"); nb.hidden = notesTotal === 0;
+ $("#statNotes").textContent = notesTotal.toLocaleString("fa-IR");
+
+ const wlTotal = files.length
+  ? files.filter(f => dataFor(keyOf(f)).bookmark).length
+  : Object.values(state.items).filter(it => it.bookmark).length;
+ const wb = $("#navWatchLaterBadge"); wb.textContent = wlTotal.toLocaleString("fa-IR"); wb.hidden = wlTotal === 0;
+ $("#statWatchLater").textContent = wlTotal.toLocaleString("fa-IR");
 }
+
+// ==========================================
+// CROSS-TAB FILE SHARING (Ctrl+Click New Tab!)
+// ==========================================
+const bc = typeof BroadcastChannel === "function" ? new BroadcastChannel("videva-tabs") : null;
+const myTabReqId = Math.random().toString(36).slice(2);
+
+if(bc){
+ bc.addEventListener("message", ev => {
+  const msg = ev.data;
+  if(!msg || msg.tabId === myTabReqId) return;
+  if(msg.type === "REQUEST_LIBRARY" && files.length > 0){
+   try{
+    const packedFiles = files.map(f => ({ file: f, rel: relPath(f) }));
+    const packedSubs = subFiles.map(s => ({ file: s, rel: relPath(s) }));
+    bc.postMessage({ type: "PROVIDE_LIBRARY", targetReq: msg.requestId, tabId: myTabReqId, files: packedFiles, subs: packedSubs });
+   }catch{
+    if(msg.targetKey){
+     const target = files.find(f => keyOf(f) === msg.targetKey);
+     if(target){
+      const matched = findMatchingSubtitles(target).map(s => ({ file: s, rel: relPath(s) }));
+      try{ bc.postMessage({ type: "PROVIDE_LIBRARY", targetReq: msg.requestId, tabId: myTabReqId, files: [{ file: target, rel: relPath(target) }], subs: matched }); }catch{}
+     }
+    }
+   }
+  } else if(msg.type === "PROVIDE_LIBRARY" && msg.targetReq === myTabReqId && !files.length){
+   const rebuilt = [];
+   (msg.files || []).forEach(it => {
+    try{ Object.defineProperty(it.file, "_relPath", { value: it.rel }); }catch{ it.file._relPath = it.rel; }
+    rebuilt.push(it.file);
+   });
+   (msg.subs || []).forEach(it => {
+    try{ Object.defineProperty(it.file, "_relPath", { value: it.rel }); }catch{ it.file._relPath = it.rel; }
+    rebuilt.push(it.file);
+   });
+   if(rebuilt.length) loadFileCollection(rebuilt, true);
+  }
+ });
+}
+
+// Sidebar Layout & Folders List (with <a> links for Ctrl+Click!)
+function applySidebarState(){
+ const isLeft = state.settings.sidebarSide === "left";
+ document.body.classList.toggle("sidebar-left", isLeft);
+ document.body.classList.toggle("sidebar-collapsed", !!state.settings.sidebarCollapsed);
+ $("#sidebarSwapLabel").textContent = isLeft ? "انتقال سایدبار به راست" : "انتقال سایدبار به چپ";
+ $$("#sidebarPositionGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === (isLeft ? "left" : "right")));
+}
+function toggleSidebar(){
+ const isOverlay = currentPage === "player" || window.innerWidth <= 900;
+ if(isOverlay) document.body.classList.toggle("drawer-open");
+ else { state.settings.sidebarCollapsed = !state.settings.sidebarCollapsed; applySidebarState(); saveState(); }
+}
+function closeSidebarDrawer(){ document.body.classList.remove("drawer-open"); }
+
+$("#sidebarToggleBtn").addEventListener("click", toggleSidebar);
+$("#sidebarBackdrop").addEventListener("click", closeSidebarDrawer);
+$("#sidebarSwapBtn").addEventListener("click", () => {
+ state.settings.sidebarSide = state.settings.sidebarSide === "left" ? "right" : "left";
+ applySidebarState(); saveState();
+ showToast(state.settings.sidebarSide === "left" ? "سایدبار به سمت چپ منتقل شد" : "سایدبار به سمت راست منتقل شد");
+});
+
+function renderSidebarFolders(){
+ const sec = $("#sidebarFoldersSection"), list = $("#sidebarFoldersList"), moreBtn = $("#sidebarFoldersMoreBtn");
+ list.replaceChildren();
+ if(!channels.length){ sec.hidden = true; return; }
+ sec.hidden = false;
+ const limit = showAllSidebarFolders ? channels.length : 7;
+ channels.slice(0, limit).forEach(ch => {
+  const name = channelName(ch.path);
+  const a = document.createElement("a");
+  a.href = `?folder=${encodeURIComponent(ch.path)}`;
+  a.className = "sb-item" + (currentPage === "channel" && currentChannelPath === ch.path ? " active" : "");
+  a.title = `${ch.path} (Ctrl+کلیک برای تب جدید)`;
+  const dot = document.createElement("span"); dot.className = "sb-folder-dot"; dot.textContent = folderInitial(name);
+  const lbl = document.createElement("span"); lbl.className = "sb-label"; lbl.textContent = name;
+  const pill = document.createElement("span"); pill.className = "sb-pill"; pill.textContent = ch.files.length.toLocaleString("fa-IR");
+  a.append(dot, lbl, pill);
+  a.addEventListener("click", e => {
+   if(e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+   e.preventDefault(); closeSidebarDrawer(); openChannel(ch.path);
+  });
+  list.append(a);
+ });
+ if(channels.length > 7){
+  moreBtn.hidden = false;
+  moreBtn.querySelector(".sb-label").textContent = showAllSidebarFolders ? "نمایش کمتر" : `نمایش ${channels.length - 7} پوشهٔ دیگر`;
+ } else moreBtn.hidden = true;
+}
+$("#sidebarFoldersMoreBtn").addEventListener("click", () => { showAllSidebarFolders = !showAllSidebarFolders; renderSidebarFolders(); });
 
 // PWA & Persistent Folder
 if("serviceWorker" in navigator && location.protocol !== "file:"){
@@ -171,13 +282,21 @@ async function readDirectoryHandleRecursive(dirHandle, prefix = ""){
  return collected;
 }
 async function initPersistentFolder(){
+ if(bc && (pendingWatchKey || pendingFolderPath)){
+  bc.postMessage({ type: "REQUEST_LIBRARY", requestId: myTabReqId, tabId: myTabReqId, targetKey: pendingWatchKey });
+ }
  if(location.protocol === "file:" || !("indexedDB" in window)) return;
  savedDirHandle = await getSavedDirHandle(); if(!savedDirHandle) return;
  try{
   const perm = await savedDirHandle.queryPermission({ mode: "read" });
-  if(perm === "granted"){ const list = await readDirectoryHandleRecursive(savedDirHandle); if(list.length){ loadFileCollection(list); return; } }
-  $("#restoreBarText").textContent = `پوشهٔ قبلی «${savedDirHandle.name}» آمادهٔ بازیابی است.`;
-  $("#restoreBar").hidden = false;
+  if(perm === "granted"){
+   const list = await readDirectoryHandleRecursive(savedDirHandle);
+   if(list.length && !files.length){ loadFileCollection(list, true); return; }
+  }
+  if(!files.length){
+   $("#restoreBarText").textContent = `پوشهٔ قبلی «${savedDirHandle.name}» آمادهٔ بازیابی است.`;
+   $("#restoreBar").hidden = false;
+  }
  }catch{}
 }
 $("#restoreFolderBtn").addEventListener("click", async () => {
@@ -189,7 +308,8 @@ $("#restoreFolderBtn").addEventListener("click", async () => {
  }catch{ folderInput.click(); }
 });
 $("#dismissRestoreBtn").addEventListener("click", () => { $("#restoreBar").hidden = true; });
-$("#pickFolderBtn").addEventListener("click", async () => {
+
+async function openFolderPicker(){
  if(typeof window.showDirectoryPicker === "function" && window.isSecureContext && location.protocol !== "file:"){
   try{
    const handle = await window.showDirectoryPicker({ mode: "read" });
@@ -198,16 +318,20 @@ $("#pickFolderBtn").addEventListener("click", async () => {
   }catch(err){ if(err?.name === "AbortError") return; }
  }
  folderInput.click();
-});
+}
+$("#pickFolderBtn").addEventListener("click", openFolderPicker);
+$("#settingsPickFolderBtn").addEventListener("click", openFolderPicker);
 
-// Themes & Density
+// Themes, Density & Grid Columns
 function applyTheme(){
  const fam = THEME_FAMILIES.find(f => f.id === state.settings.themeFamily) || THEME_FAMILIES[0];
  const mode = state.settings.themeMode === "light" ? "light" : "dark";
  state.settings.themeFamily = fam.id; state.settings.themeMode = mode;
  document.documentElement.setAttribute("data-theme", `${fam.id}-${mode}`);
+ document.body.setAttribute("data-cols", state.settings.gridCols || "3");
  document.body.classList.toggle("ui-compact", state.settings.uiDensity === "compact");
  document.body.classList.toggle("reduced-motion", !!state.settings.reducedMotion);
+ applySidebarState();
  vpWrap.style.setProperty("--sub-bottom", (state.settings.subOffset || 78) + "px");
  vpWrap.style.setProperty("--sub-size", (state.settings.subSize || 18) + "px");
 
@@ -221,6 +345,7 @@ function applyTheme(){
 
  $$(".theme-option").forEach(el => el.classList.toggle("active", el.dataset.familyId === fam.id));
  $$("#themeModeGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+ $$("#gridColsGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === (state.settings.gridCols || "3")));
  $$("#densityGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === state.settings.uiDensity));
 }
 function toggleDayNight(){
@@ -230,7 +355,11 @@ function toggleDayNight(){
 }
 
 function renderSettingsUI(){
- updatePwaUI();
+ updatePwaUI(); applySidebarState();
+ $("#librarySettingsDesc").textContent = files.length
+  ? `کتابخانه فعال: ${files.length.toLocaleString("fa-IR")} ویدئو در ${channels.length.toLocaleString("fa-IR")} پوشه بارگذاری شده است.`
+  : "هنوز پوشه‌ای انتخاب نشده. پوشهٔ اصلی ویدئوهایت را انتخاب کن یا روی صفحه رها کن.";
+
  const grid = $("#themeGrid"); grid.replaceChildren();
  THEME_FAMILIES.forEach(fam => {
   const btn = document.createElement("button"); btn.type = "button";
@@ -258,6 +387,7 @@ function renderSettingsUI(){
  $("#setThumbnails").checked = !!state.settings.thumbnails;
  $("#notePauseCheck").checked = !!state.settings.pauseOnNote;
  $$("#themeModeGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.settings.themeMode));
+ $$("#gridColsGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === (state.settings.gridCols || "3")));
  $$("#densityGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === state.settings.uiDensity));
  $$("#subOffsetGroup .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.val) === Number(state.settings.subOffset)));
  $$("#subSizeGroup .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.val) === Number(state.settings.subSize)));
@@ -275,15 +405,18 @@ function stopPlayerSafely(){
 }
 function setPage(name, opts = {}){
  const { skipScroll = false } = opts;
+ closeSidebarDrawer();
  if(currentPage === "player" && name !== "player"){
   stopPlayerSafely();
-  if(location.hash === "#watch") history.replaceState(null, "", location.pathname + location.search);
+  if(location.hash === "#watch" || location.search) history.replaceState(null, "", location.pathname);
  }
  if(name !== "player" && name !== "channel" && currentPage !== "player") playerOrigin = name;
  currentPage = name;
+ document.body.classList.toggle("in-player", name === "player");
  $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + name));
  const activeNav = name === "player" ? playerOrigin : (name === "channel" ? "channels" : name);
- $$(".nav [data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === activeNav));
+ $$(".app-sidebar [data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === activeNav));
+ renderSidebarFolders();
  document.title = name === "player" ? `${prettyTitle(activeFile?.name || "در حال پخش")} — VIDEVA` : "VIDEVA — خانهٔ ویدئوهای تو";
  if(name === "home") renderHome();
  if(name === "channels") renderChannels();
@@ -294,7 +427,10 @@ function setPage(name, opts = {}){
  if(name === "settings") renderSettingsUI();
  if(!skipScroll) window.scrollTo({ top: 0, behavior: state.settings.reducedMotion ? "auto" : "smooth" });
 }
-$$("[data-page]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); setPage(b.dataset.page); }));
+$$("[data-page]").forEach(b => b.addEventListener("click", e => {
+ if(e.ctrlKey || e.metaKey || e.shiftKey) return;
+ e.preventDefault(); setPage(b.dataset.page);
+}));
 $("#quickModeBtn").addEventListener("click", toggleDayNight);
 $("#shortcutsOpenBtn").addEventListener("click", () => toggleShortcutsModal(true));
 $("#heroShortcuts").addEventListener("click", () => toggleShortcutsModal(true));
@@ -303,12 +439,7 @@ $("#shortcutsCloseBtn").addEventListener("click", () => toggleShortcutsModal(fal
 $("#shortcutsModal").addEventListener("click", e => { if(e.target === $("#shortcutsModal")) toggleShortcutsModal(false); });
 function toggleShortcutsModal(force){ const m = $("#shortcutsModal"); m.hidden = !(typeof force === "boolean" ? force : m.hidden); }
 
-$("#heroPrimaryAction").addEventListener("click", () => {
- const lastFile = state.last ? files.find(f => keyOf(f) === state.last) : null;
- if(lastFile) play(lastFile, state.settings.autoResume);
- else if(files.length) setPage("explore");
- else $("#pickFolderBtn").click();
-});
+$("#heroPrimaryAction").addEventListener("click", openFolderPicker);
 $("#heroNotesBtn").addEventListener("click", () => setPage("notes"));
 
 const searchInput = $("#globalSearch"), searchClear = $("#searchClear");
@@ -326,7 +457,7 @@ function makeEmpty(title, message, withPickBtn = false){
  const p = document.createElement("p"); p.textContent = message; d.append(ic, st, p);
  if(withPickBtn && !files.length){
   const btn = document.createElement("button"); btn.type = "button"; btn.className = "primary"; btn.textContent = "انتخاب پوشهٔ ویدئوها";
-  btn.addEventListener("click", () => $("#pickFolderBtn").click()); d.append(btn);
+  btn.addEventListener("click", openFolderPicker); d.append(btn);
  }
  return d;
 }
@@ -372,16 +503,32 @@ function updateCardDurationDOM(key, dur){
 }
 function syncBookmarkButtons(key){
  const d = dataFor(key);
- $$(".mark[data-mark-key]").forEach(b => { if(b.dataset.markKey === key){ b.classList.toggle("saved", d.bookmark); b.innerHTML = d.bookmark ? ICONS.starFill : ICONS.starEmpty; } });
- if(activeKey === key) updatePlayerBookmark(); updateHeroStats();
+ $$(".mark[data-mark-key]").forEach(b => {
+  if(b.dataset.markKey === key){
+   b.classList.toggle("saved", d.bookmark);
+   b.innerHTML = d.bookmark ? ICONS.clockSaved : ICONS.clockEmpty;
+   b.title = d.bookmark ? "حذف از تماشای بعدی" : "تماشای بعدی";
+  }
+ });
+ if(activeKey === key) updatePlayerBookmark();
+ updateGlobalBadges();
 }
 
+// YouTube-Grade Video Card (<a href="?watch=..."> supports Ctrl+Click & New Tab!)
 function makeCard(file){
- const key = keyOf(file), d = dataFor(key), cached = posterCache.get(key);
- const card = document.createElement("article"); card.className = "movie-card"; card.dataset.key = key; card.setAttribute("role","button"); card.setAttribute("tabindex","0"); card.title = file.name;
- const openCard = () => play(file, state.settings.autoResume);
- card.addEventListener("click", e => { if(!e.target.closest(".mark")) openCard(); });
- card.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openCard(); }});
+ const key = keyOf(file), d = dataFor(key), cached = posterCache.get(key), ch = channelOf(file), chTitle = channelName(ch);
+ const card = document.createElement("a");
+ card.className = "movie-card";
+ card.href = `?watch=${encodeURIComponent(key)}`;
+ card.dataset.key = key;
+ card.title = `${file.name} (Ctrl+کلیک برای باز کردن در تب جدید)`;
+
+ card.addEventListener("click", e => {
+  if(e.target.closest(".mark") || e.target.closest(".newtab-btn") || e.target.closest(".movie-channel-link")) return;
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // Allow native New Tab!
+  e.preventDefault();
+  play(file, state.settings.autoResume);
+ });
 
  const poster = document.createElement("div"); poster.className = "poster" + (cached ? " has-thumb" : "");
  const img = document.createElement("img"); img.className = "poster-img"; img.alt = prettyTitle(file.name); if(cached) img.src = cached.dataUrl;
@@ -391,47 +538,110 @@ function makeCard(file){
  const duration = document.createElement("span"); duration.className = "poster-duration"; duration.textContent = fmt(d.duration);
  const playIcon = document.createElement("div"); playIcon.className = "poster-play"; const circle = document.createElement("span"); circle.innerHTML = ICONS.play; playIcon.append(circle);
 
- const mark = document.createElement("button"); mark.type = "button"; mark.className = "mark" + (d.bookmark ? " saved" : ""); mark.dataset.markKey = key;
- mark.innerHTML = d.bookmark ? ICONS.starFill : ICONS.starEmpty;
+ const pActions = document.createElement("div"); pActions.className = "poster-actions";
+ const mark = document.createElement("button");
+ mark.type = "button"; mark.className = "mark" + (d.bookmark ? " saved" : ""); mark.dataset.markKey = key;
+ mark.innerHTML = d.bookmark ? ICONS.clockSaved : ICONS.clockEmpty;
+ mark.title = d.bookmark ? "حذف از تماشای بعدی" : "تماشای بعدی";
  mark.addEventListener("click", e => {
-  e.stopPropagation(); d.bookmark = !d.bookmark; saveState(); syncBookmarkButtons(key);
-  showToast(d.bookmark ? "به نشانک‌ها اضافه شد" : "از نشانک‌ها حذف شد"); if(currentPage === "bookmarks") renderBookmarks();
+  e.preventDefault(); e.stopPropagation();
+  d.bookmark = !d.bookmark; saveState(); syncBookmarkButtons(key);
+  showToast(d.bookmark ? "به تماشای بعدی اضافه شد" : "از تماشای بعدی حذف شد");
+  if(currentPage === "bookmarks") renderBookmarks();
  });
 
- poster.append(fallback, img, shade, extBadge, duration, playIcon, mark);
+ const newTabBtn = document.createElement("button");
+ newTabBtn.type = "button"; newTabBtn.className = "newtab-btn";
+ newTabBtn.innerHTML = ICONS.newTab;
+ newTabBtn.title = "باز کردن در تب جدید";
+ newTabBtn.addEventListener("click", e => {
+  e.preventDefault(); e.stopPropagation();
+  window.open(`?watch=${encodeURIComponent(key)}`, "_blank", "noopener");
+ });
+ pActions.append(mark, newTabBtn);
+
+ poster.append(fallback, img, shade, extBadge, duration, playIcon, pActions);
+
+ const pct = progress(d);
+ if(pct > 0){
+  const track = document.createElement("div"); track.className = "card-progress";
+  const fill = document.createElement("span"); fill.style.width = pct + "%";
+  track.append(fill); poster.append(track);
+ }
+
+ // YouTube-style Footer (Avatar + 2-Line Title + Folder Link)
+ const body = document.createElement("div"); body.className = "card-body";
+ const avatar = document.createElement("div"); avatar.className = "card-avatar"; avatar.textContent = folderInitial(chTitle);
+ const meta = document.createElement("div"); meta.className = "card-meta";
  const title = document.createElement("div"); title.className = "movie-title"; title.textContent = prettyTitle(file.name);
- const chLine = document.createElement("div"); chLine.className = "movie-channel"; const chSpan = document.createElement("span"); chSpan.textContent = channelOf(file); chLine.append(chSpan);
- const track = document.createElement("div"); track.className = "card-progress"; const fill = document.createElement("span"); fill.style.width = progress(d) + "%"; track.append(fill);
- card.append(poster, title, chLine, track);
+ const chLine = document.createElement("div"); chLine.className = "movie-channel";
+ const chLink = document.createElement("span"); chLink.className = "movie-channel-link"; chLink.textContent = chTitle;
+ chLink.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openChannel(ch); });
+ const extText = document.createElement("span"); extText.textContent = `· ${extOf(file.name).toUpperCase()}`;
+ chLine.append(chLink, extText);
+ meta.append(title, chLine);
+ body.append(avatar, meta);
+
+ card.append(poster, body);
  if(!cached) enqueuePoster(file, key);
  return card;
 }
+
 function renderShelf(sel, list, emptyTitle, emptyMsg, withPick = false){
  const root = $(sel); root.replaceChildren();
  if(!list.length){ root.append(makeEmpty(emptyTitle, emptyMsg, withPick)); return; }
  list.forEach(f => root.append(makeCard(f)));
 }
-function updateHeroStats(){
- $("#statVideos").textContent = files.length.toLocaleString("fa-IR");
- $("#statChannels").textContent = channels.length.toLocaleString("fa-IR");
- updateGlobalNotesCount();
- const lastFile = state.last ? files.find(f => keyOf(f) === state.last) : null;
- $("#heroPrimaryLabel").textContent = lastFile
-  ? `ادامه: ${prettyTitle(lastFile.name).slice(0,22)}${prettyTitle(lastFile.name).length > 22 ? "..." : ""}`
-  : (files.length ? "مرور کتابخانه" : "انتخاب پوشهٔ ویدئوها");
+
+function renderHomeChips(){
+ const bar = $("#homeChips"); bar.replaceChildren();
+ if(!files.length){ bar.hidden = true; return; }
+ bar.hidden = false;
+ const makeChip = (val, label) => {
+  const b = document.createElement("button"); b.type = "button";
+  b.className = "chip" + (homeChipFilter === val ? " active" : "");
+  b.textContent = label;
+  b.addEventListener("click", () => { homeChipFilter = val; renderHome(); });
+  return b;
+ };
+ bar.append(makeChip("all", `همه (${files.length.toLocaleString("fa-IR")})`));
+ channels.forEach(ch => bar.append(makeChip(ch.path, channelName(ch.path))));
 }
+
 function renderHome(){
- updateHeroStats();
- const recent = files.filter(f => dataFor(keyOf(f)).last > 0).sort((a,b) => dataFor(keyOf(b)).last - dataFor(keyOf(a)).last).slice(0,4);
- renderShelf("#continueShelf", recent, "هنوز چیزی برای ادامه نیست", files.length ? "اولین ویدئویت را پخش کن." : "یک پوشه انتخاب کن یا مستقیم اینجا رها کن.", true);
- renderChannelCards("#homeChannels", channels.slice(0,4));
- renderShelf("#homeVideos", files.slice(0,8), "کتابخانه خالی است", "پوشهٔ ویدئوهایت را انتخاب کن.", true);
+ updateGlobalBadges();
+ const hasLib = files.length > 0;
+ document.body.classList.toggle("has-library", hasLib);
+ $("#homeHero").hidden = hasLib;
+ $("#homeVideosSection").hidden = !hasLib;
+
+ if(!hasLib){
+  $("#homeChips").hidden = true;
+  $("#continueSection").hidden = true;
+  return;
+ }
+
+ renderHomeChips();
+
+ const recent = files.filter(f => dataFor(keyOf(f)).last > 0).sort((a,b) => dataFor(keyOf(b)).last - dataFor(keyOf(a)).last).slice(0, 3);
+ $("#continueSection").hidden = recent.length === 0;
+ if(recent.length) renderShelf("#continueShelf", recent, "", "");
+
+ const feed = homeChipFilter === "all" ? files : files.filter(f => channelOf(f) === homeChipFilter);
+ $("#homeVideosHeading").textContent = homeChipFilter === "all" ? "ویدئوهای کتابخانه" : `پوشهٔ ${channelName(homeChipFilter)}`;
+ renderShelf("#homeVideos", feed, "ویدئویی در این پوشه نیست", "فیلتر دیگری انتخاب کن.");
 }
+
 function renderChannelCards(sel, list){
  const root = $(sel); root.replaceChildren();
- if(!list.length){ root.append(makeEmpty("کانالی ساخته نشده", "هر زیرپوشه به‌صورت خودکار به یک کانال تبدیل می‌شود.", true)); return; }
+ if(!list.length){ root.append(makeEmpty("پوشه‌ای ساخته نشده", "هر زیرپوشه به‌صورت خودکار به یک مجموعه تبدیل می‌شود.", true)); return; }
  list.forEach(ch => {
-  const card = document.createElement("button"); card.className = "channel-card"; card.type = "button";
+  const nameText = channelName(ch.path);
+  const card = document.createElement("a"); card.className = "channel-card"; card.href = `?folder=${encodeURIComponent(ch.path)}`;
+  card.addEventListener("click", e => {
+   if(e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+   e.preventDefault(); openChannel(ch.path);
+  });
   const art = document.createElement("div"); art.className = "channel-art";
   const thumbs = ch.files.map(f => posterCache.get(keyOf(f))?.dataUrl).filter(Boolean).slice(0,3);
   if(thumbs.length){
@@ -440,15 +650,15 @@ function renderChannelCards(sel, list){
    thumbs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = ""; col.append(im); }); art.append(col);
   }
   const ov = document.createElement("div"); ov.className = "channel-art-overlay";
-  const icon = document.createElement("div"); icon.className = "channel-icon"; icon.textContent = channelName(ch.path).slice(0,1).toUpperCase();
+  const icon = document.createElement("div"); icon.className = "channel-icon"; icon.textContent = folderInitial(nameText);
   art.append(ov, icon);
   const info = document.createElement("div"); info.className = "channel-info";
-  const name = document.createElement("div"); name.className = "channel-name"; name.textContent = channelName(ch.path);
+  const name = document.createElement("div"); name.className = "channel-name"; name.textContent = nameText;
   const sub = document.createElement("div"); sub.className = "channel-sub";
   const totalSec = ch.files.reduce((acc, f) => acc + (dataFor(keyOf(f)).duration || 0), 0);
   sub.textContent = `${ch.files.length.toLocaleString("fa-IR")} ویدئو${totalSec > 0 ? " · " + fmtLong(totalSec) : ""}`;
   info.append(name, sub); card.append(art, info);
-  card.addEventListener("click", () => openChannel(ch.path)); root.append(card);
+  root.append(card);
  });
 }
 function renderChannels(){ renderChannelCards("#allChannels", channels); }
@@ -457,7 +667,7 @@ function openChannel(path){
  currentChannelPath = path; $("#channelHeading").textContent = channelName(path);
  const totalSec = ch.files.reduce((acc, f) => acc + (dataFor(keyOf(f)).duration || 0), 0);
  $("#channelDescription").textContent = `${ch.files.length.toLocaleString("fa-IR")} ویدئو در مسیر «${path}»${totalSec ? " · مجموعاً " + fmtLong(totalSec) : ""}`;
- renderShelf("#channelVideos", ch.files, "کانال خالی است", "ویدئویی یافت نشد."); setPage("channel");
+ renderShelf("#channelVideos", ch.files, "پوشه خالی است", "ویدئویی یافت نشد."); setPage("channel");
 }
 $("#channelBackBtn").addEventListener("click", () => setPage("channels"));
 $("#playChannelAll").addEventListener("click", () => { const ch = channels.find(c => c.path === currentChannelPath); if(ch?.files.length) play(ch.files[0], false); });
@@ -475,13 +685,13 @@ function renderExplore(){
  else if(exploreSort === "duration-desc") list.sort((a,b) => (dataFor(keyOf(b)).duration || 0) - (dataFor(keyOf(a)).duration || 0));
  else if(exploreSort === "duration-asc") list.sort((a,b) => (dataFor(keyOf(a)).duration || 0) - (dataFor(keyOf(b)).duration || 0));
  else if(exploreSort === "progress") list.sort((a,b) => progress(dataFor(keyOf(b))) - progress(dataFor(keyOf(a))));
- $("#exploreCount").textContent = files.length ? `نمایش ${list.length.toLocaleString("fa-IR")} از ${files.length.toLocaleString("fa-IR")} ویدئو` : "در تمام ویدئوها و کانال‌ها جست‌وجو کن.";
+ $("#exploreCount").textContent = files.length ? `نمایش ${list.length.toLocaleString("fa-IR")} از ${files.length.toLocaleString("fa-IR")} ویدئو` : "در تمام ویدئوها و پوشه‌ها جست‌وجو کن.";
  renderShelf("#exploreVideos", list, files.length ? "ویدئویی پیدا نشد" : "کتابخانه خالی است", files.length ? "فیلترها را تغییر بده." : "پوشهٔ ویدئوها را انتخاب کن.", true);
 }
 $$("#formatFilters .chip").forEach(chip => chip.addEventListener("click", () => { exploreExt = chip.dataset.ext; $$("#formatFilters .chip").forEach(c => c.classList.toggle("active", c === chip)); renderExplore(); }));
 $("#channelFilter").addEventListener("change", e => { exploreChannel = e.target.value; renderExplore(); });
 $("#sortSelect").addEventListener("change", e => { exploreSort = e.target.value; renderExplore(); });
-function renderBookmarks(){ renderShelf("#bookmarkVideos", files.filter(f => dataFor(keyOf(f)).bookmark), "نشانکی نیست", "روی ستارهٔ هر ویدئو کلیک کن تا اینجا ذخیره شود.", true); }
+function renderBookmarks(){ renderShelf("#bookmarkVideos", files.filter(f => dataFor(keyOf(f)).bookmark), "صف تماشای بعدی خالی است", "روی آیکون ساعت روی هر ویدئو کلیک کن تا برای تماشای بعدی ذخیره شود.", true); }
 function renderHistory(){ renderShelf("#historyVideos", files.filter(f => dataFor(keyOf(f)).last > 0).sort((a,b) => dataFor(keyOf(b)).last - dataFor(keyOf(a)).last), "تاریخچه خالی است", "ویدئوهای دیده‌شده اینجا نمایش داده می‌شوند.", true); }
 
 // All Notes Page
@@ -500,7 +710,7 @@ function renderAllNotesPage(){
   groups.push({ key, item, fileObj, ch, title, notes: matchedNotes, latestId: Math.max(...matchedNotes.map(n => n.id || 0), item.last || 0) });
  }
  const ncf = $("#notesChannelFilter"), prevCh = notesChannelFilter; ncf.replaceChildren();
- const optAll = document.createElement("option"); optAll.value = "all"; optAll.textContent = "همهٔ کانال‌ها"; ncf.append(optAll);
+ const optAll = document.createElement("option"); optAll.value = "all"; optAll.textContent = "همهٔ پوشه‌ها"; ncf.append(optAll);
  Array.from(chSet).sort(naturalCmp).forEach(ch => { const o = document.createElement("option"); o.value = ch; o.textContent = channelName(ch); ncf.append(o); });
  ncf.value = Array.from(chSet).includes(prevCh) ? prevCh : "all";
  if(notesSort === "recent") groups.sort((a,b) => b.latestId - a.latestId);
@@ -508,7 +718,7 @@ function renderAllNotesPage(){
  else groups.sort((a,b) => naturalCmp(a.title, b.title));
  $("#allNotesSummary").textContent = totalAllNotes ? `${totalAllNotes.toLocaleString("fa-IR")} یادداشت در ${Object.values(state.items).filter(i => i.notes?.length).length.toLocaleString("fa-IR")} ویدئو` : "تمام نکته‌هایی که کنار ویدئوها ثبت کرده‌ای؛ با یک کلیک روی تایم‌استمپ به همان ثانیه بپر.";
  if(!groups.length){
-  container.append(makeEmpty(totalAllNotes ? "یادداشتی با این جست‌وجو پیدا نشد" : "هنوز یادداشتی ثبت نکرده‌ای", totalAllNotes ? "عبارت جست‌وجو یا فیلتر کانال را تغییر بده." : "هنگام تماشای هر ویدئو کلید N را بزن تا یادداشت‌های تایم‌استمپ‌دار ثبت شوند."));
+  container.append(makeEmpty(totalAllNotes ? "یادداشتی با این جست‌وجو پیدا نشد" : "هنوز یادداشتی ثبت نکرده‌ای", totalAllNotes ? "عبارت جست‌وجو یا فیلتر پوشه را تغییر بده." : "هنگام تماشای هر ویدئو کلید N را بزن تا یادداشت‌های تایم‌استمپ‌دار ثبت شوند."));
   return;
  }
  groups.forEach(g => {
@@ -523,7 +733,7 @@ function renderAllNotesPage(){
   const subEl = document.createElement("div"); subEl.className = "ng-sub"; subEl.textContent = `${channelName(g.ch)} · ${g.notes.length.toLocaleString("fa-IR")} یادداشت${g.fileObj ? "" : " (پوشه در این نشست باز نشده)"}`;
   txt.append(titleEl, subEl); vid.append(thumb, txt);
   const openBtn = document.createElement("button"); openBtn.type = "button"; openBtn.className = g.fileObj ? "primary" : "secondary"; openBtn.textContent = g.fileObj ? "پخش ویدئو" : "انتخاب پوشه برای پخش";
-  openBtn.addEventListener("click", () => { if(g.fileObj) play(g.fileObj, state.settings.autoResume); else $("#pickFolderBtn").click(); });
+  openBtn.addEventListener("click", () => { if(g.fileObj) play(g.fileObj, state.settings.autoResume); else openFolderPicker(); });
   head.append(vid, openBtn); card.append(head);
 
   const itemsGrid = document.createElement("div"); itemsGrid.className = "ng-items";
@@ -708,7 +918,7 @@ function openQuickNote(){
 $("#toggleNotesQuickBtn").addEventListener("click", openQuickNote);
 $("#vpNoteHudBtn").addEventListener("click", openQuickNote);
 
-// Custom Video Player Controls
+// Player Controls
 function renderSpeedMenu(){
  const menu = $("#vpSpeedMenu"); menu.replaceChildren();
  [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5].forEach(spd => {
@@ -831,7 +1041,7 @@ function play(file, resume, jumpToTime = null){
  const chPath = channelOf(file); currentChannelPath = chPath; const titleClean = prettyTitle(file.name);
  $("#playerTitle").textContent = titleClean; $("#vpTopTitle").textContent = titleClean;
  $("#vpTopChannel").textContent = channelName(chPath); $("#playerChannelName").textContent = channelName(chPath);
- $("#playerChannel").textContent = `مسیر: ${relPath(file)}`; $("#playingContext").textContent = `کانال «${channelName(chPath)}»`;
+ $("#playerChannel").textContent = `مسیر: ${relPath(file)}`; $("#playingContext").textContent = `پوشهٔ «${channelName(chPath)}»`;
 
  const { prev, next, list } = getChannelNeighbors(file);
  $("#vpPrevBtn").disabled = !prev; $("#vpNextBtn").disabled = !next; $("#vpErrorNextBtn").hidden = !next;
@@ -888,23 +1098,23 @@ $("#vpNextCancelBtn").addEventListener("click", clearNextCountdown);
 
 function updatePlayerBookmark(){
  if(!activeKey) return; const d = dataFor(activeKey);
- $("#playerBookmark").innerHTML = (d.bookmark ? ICONS.starFill : ICONS.starEmpty) + `<span>${d.bookmark ? "در نشانک‌ها" : "افزودن به نشانک‌ها"} (B)</span>`;
+ $("#playerBookmark").innerHTML = (d.bookmark ? ICONS.clockSaved : ICONS.clockEmpty) + `<span>${d.bookmark ? "در تماشای بعدی" : "تماشای بعدی"} (B)</span>`;
 }
 $("#playerBookmark").addEventListener("click", () => {
  if(!activeKey) return; const d = dataFor(activeKey); d.bookmark = !d.bookmark; saveState(); syncBookmarkButtons(activeKey);
- showToast(d.bookmark ? "به نشانک‌ها اضافه شد" : "از نشانک‌ها حذف شد");
+ showToast(d.bookmark ? "به تماشای بعدی اضافه شد" : "از تماشای بعدی حذف شد");
 });
 $("#restartVideo").addEventListener("click", () => { clearNextCountdown(); player.currentTime = 0; player.play().catch(() => {}); });
 $("#loadSubExternalBtn").addEventListener("click", () => subInput.click());
 subInput.addEventListener("change", () => { const f = subInput.files[0]; if(f) attachSubtitleFile(f, f.name, true).then(() => showToast(`زیرنویس «${f.name}» بارگذاری شد`)); subInput.value = ""; });
-function returnFromPlayer(){ setPage(playerOrigin || "explore"); }
+function returnFromPlayer(){ setPage(playerOrigin || "home"); }
 $("#backToBrowse").addEventListener("click", returnFromPlayer);
 $("#playerChannelLink").addEventListener("click", () => { if(currentChannelPath && channels.some(c => c.path === currentChannelPath)) openChannel(currentChannelPath); else returnFromPlayer(); });
-window.addEventListener("popstate", () => { if(currentPage === "player") setPage(playerOrigin || "explore"); });
+window.addEventListener("popstate", () => { if(currentPage === "player") setPage(playerOrigin || "home"); });
 
 function renderRelated(currentFile, list){
  const root = $("#relatedVideos"); root.replaceChildren(); $("#sideCount").textContent = String(list.length);
- if(!list.length){ root.append(makeEmpty("ویدئویی نیست", "ویدئوی دیگری در این کانال نیست.")); return; }
+ if(!list.length){ root.append(makeEmpty("ویدئویی نیست", "ویدئوی دیگری در این پوشه نیست.")); return; }
  list.forEach((f, idx) => {
   const key = keyOf(f), d = dataFor(key), cached = posterCache.get(key);
   const row = document.createElement("button"); row.type = "button"; row.className = "side-item" + (f === currentFile ? " current" : ""); row.dataset.key = key;
@@ -923,9 +1133,9 @@ const WHICH_KEY_MAP = [
  { code: "KeyG", key: "g", label: () => currentPage === "player" ? "ابتدای ویدئو" : "بالای صفحه", action: () => currentPage === "player" ? (player.currentTime = 0, showHudToast("ابتدای ویدئو (gg)")) : window.scrollTo({ top: 0, behavior: "smooth" }) },
  { code: "KeyH", key: "h", label: () => "خانه (Home)", action: () => setPage("home") },
  { code: "KeyE", key: "e", label: () => "کاوش (Explore)", action: () => setPage("explore") },
- { code: "KeyC", key: "c", label: () => "کانال‌ها (Channels)", action: () => setPage("channels") },
+ { code: "KeyC", key: "c", label: () => "پوشه‌ها (Folders)", action: () => setPage("channels") },
+ { code: "KeyW", key: "w", label: () => "تماشای بعدی", action: () => setPage("bookmarks") },
  { code: "KeyN", key: "n", label: () => "همهٔ یادداشت‌ها", action: () => setPage("notes") },
- { code: "KeyB", key: "b", label: () => "نشانک‌ها (Bookmarks)", action: () => setPage("bookmarks") },
  { code: "KeyT", key: "t", label: () => "تاریخچه (History)", action: () => setPage("history") },
  { code: "KeyS", key: "s", label: () => "تنظیمات (Settings)", action: () => setPage("settings") }
 ];
@@ -950,6 +1160,7 @@ document.addEventListener("keydown", e => {
  if((code === "Slash" && e.shiftKey) || e.key === "?" || e.key === "؟" || code === "F1"){ e.preventDefault(); closeWhichKey(); toggleShortcutsModal(); return; }
  if(code === "Escape"){
   if(vimGWaiting){ closeWhichKey(); return; }
+  if(document.body.classList.contains("drawer-open")){ closeSidebarDrawer(); return; }
   if(!$("#shortcutsModal").hidden){ toggleShortcutsModal(false); return; }
   if(!$("#vpSubMenu").hidden || !$("#vpSpeedMenu").hidden){ closeAllPopovers(); return; }
   if(!$("#vpFsNoteBox").hidden){ $("#vpFsNoteBox").hidden = true; return; }
@@ -958,7 +1169,11 @@ document.addEventListener("keydown", e => {
  }
  if(!$("#shortcutsModal").hidden) return;
  if(code === "Slash" && !e.shiftKey){ e.preventDefault(); closeWhichKey(); searchInput.focus(); return; }
- if(vimGWaiting){ const matched = WHICH_KEY_MAP.find(m => m.code === code); closeWhichKey(); if(matched){ e.preventDefault(); matched.action(); } return; }
+ if(vimGWaiting){
+  if(code === "KeyB"){ closeWhichKey(); e.preventDefault(); setPage("bookmarks"); return; }
+  const matched = WHICH_KEY_MAP.find(m => m.code === code); closeWhichKey();
+  if(matched){ e.preventDefault(); matched.action(); } return;
+ }
  if(code === "KeyG" && !e.shiftKey){ e.preventDefault(); openWhichKey(); return; }
  if(code === "KeyG" && e.shiftKey){
   e.preventDefault();
@@ -968,7 +1183,8 @@ document.addEventListener("keydown", e => {
  }
  if(code === "KeyD" && !e.shiftKey){ e.preventDefault(); toggleDayNight(); return; }
  if(currentPage !== "player"){
-  if(code === "KeyJ"){ e.preventDefault(); window.scrollBy({ top: 160, behavior: "smooth" }); }
+  if(code === "Backslash"){ e.preventDefault(); toggleSidebar(); }
+  else if(code === "KeyJ"){ e.preventDefault(); window.scrollBy({ top: 160, behavior: "smooth" }); }
   else if(code === "KeyK"){ e.preventDefault(); window.scrollBy({ top: -160, behavior: "smooth" }); }
   return;
  }
@@ -997,6 +1213,8 @@ document.addEventListener("keydown", e => {
 
 // Settings
 $$("#themeModeGroup .seg-btn").forEach(b => b.addEventListener("click", () => { state.settings.themeMode = b.dataset.mode; applyTheme(); saveState(); renderSettingsUI(); }));
+$$("#gridColsGroup .seg-btn").forEach(b => b.addEventListener("click", () => { state.settings.gridCols = b.dataset.val; applyTheme(); saveState(); renderSettingsUI(); showToast(`نمایش ${b.textContent} فعال شد`); }));
+$$("#sidebarPositionGroup .seg-btn").forEach(b => b.addEventListener("click", () => { state.settings.sidebarSide = b.dataset.val; applySidebarState(); saveState(); showToast(b.dataset.val === "left" ? "سایدبار به سمت چپ منتقل شد" : "سایدبار به سمت راست منتقل شد"); }));
 $$("#densityGroup .seg-btn").forEach(b => b.addEventListener("click", () => { state.settings.uiDensity = b.dataset.val; applyTheme(); saveState(); renderSettingsUI(); showToast(b.dataset.val === "compact" ? "حالت فشرده و ترمینالی فعال شد" : "حالت دلباز و جادار فعال شد"); }));
 $("#setReducedMotion").addEventListener("change", e => { state.settings.reducedMotion = e.target.checked; applyTheme(); saveState(); });
 $("#setAutoResume").addEventListener("change", e => { state.settings.autoResume = e.target.checked; saveState(); });
@@ -1031,8 +1249,8 @@ $("#resetAllBtn").addEventListener("click", () => {
  applyTheme(); renderSettingsUI(); renderHome(); if(currentPage === "notes") renderAllNotesPage(); showToast("همه چیز بازنشانی شد");
 });
 
-// File Loading & Drag-Drop
-function loadFileCollection(pickedList){
+// File Loading & Drag-Drop + Pending Tab Target
+function loadFileCollection(pickedList, silent = false){
  posterQueue.length = 0; queuedKeys.clear(); posterCache.clear();
  files = pickedList.filter(f => VIDEO_EXT.has(extOf(f.name))).sort((a,b) => naturalCmp(a.name, b.name));
  subFiles = pickedList.filter(f => SUB_EXT.has(extOf(f.name)));
@@ -1041,14 +1259,34 @@ function loadFileCollection(pickedList){
  channels = Array.from(map, ([path, items]) => ({ path, files: items.sort((a,b) => naturalCmp(a.name, b.name)) })).sort((a,b) => naturalCmp(a.path, b.path));
 
  const cf = $("#channelFilter"); cf.replaceChildren();
- const optAll = document.createElement("option"); optAll.value = "all"; optAll.textContent = "همهٔ کانال‌ها"; cf.append(optAll);
+ const optAll = document.createElement("option"); optAll.value = "all"; optAll.textContent = "همهٔ پوشه‌ها"; cf.append(optAll);
  channels.forEach(c => { const o = document.createElement("option"); o.value = c.path; o.textContent = `${channelName(c.path)} (${c.files.length})`; cf.append(o); });
- exploreChannel = "all";
+ exploreChannel = "all"; homeChipFilter = "all";
+
+ renderSidebarFolders();
  renderHome(); renderChannels(); renderExplore();
  if(currentPage === "bookmarks") renderBookmarks();
  if(currentPage === "history") renderHistory();
  if(currentPage === "notes") renderAllNotesPage();
- showToast(`${files.length.toLocaleString("fa-IR")} ویدئو در ${channels.length.toLocaleString("fa-IR")} کانال آماده شد`);
+ if(currentPage === "settings") renderSettingsUI();
+
+ if(pendingWatchKey){
+  const target = files.find(f => keyOf(f) === pendingWatchKey);
+  if(target){
+   pendingWatchKey = null;
+   play(target, state.settings.autoResume);
+   return;
+  }
+ }
+ if(pendingFolderPath){
+  const ch = channels.find(c => c.path === pendingFolderPath);
+  if(ch){
+   pendingFolderPath = null;
+   openChannel(ch.path);
+   return;
+  }
+ }
+ if(!silent) showToast(`${files.length.toLocaleString("fa-IR")} ویدئو در ${channels.length.toLocaleString("fa-IR")} پوشه آماده شد`);
 }
 folderInput.addEventListener("change", () => { if(folderInput.files.length) loadFileCollection(Array.from(folderInput.files)); });
 
@@ -1082,7 +1320,8 @@ applyTheme();
 updatePlayPauseUI();
 updateVolumeUI();
 updateFullscreenUI();
-updateGlobalNotesCount();
+updateGlobalBadges();
+renderSidebarFolders();
 renderHome();
 renderChannels();
 renderSettingsUI();

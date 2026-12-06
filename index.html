@@ -16,62 +16,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body data-cols="3">
 <header class="topbar">
- <a class="logo" href="#" data-page="home">
-  <span class="logo-mark" aria-hidden="true">
-   <svg class="svg-ic" viewBox="0 0 24 24" fill="none">
-    <path d="M7.5 5.4c0-1.1 1.2-1.8 2.2-1.2l10.2 6.6c.9.6.9 1.8 0 2.4L9.7 19.8c-1 .6-2.2-.1-2.2-1.2V5.4z" fill="var(--accent)"/>
-    <circle cx="5" cy="18.5" r="1.8" fill="var(--gold)"/>
-   </svg>
-  </span>
-  <div>VIDE<span>VA</span></div>
- </a>
+ <div class="top-start">
+  <button class="icon-btn" id="sidebarToggleBtn" type="button" title="باز و بسته کردن سایدبار ( \ )" aria-label="منو">
+   <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="logo" href="./" data-page="home">
+   <span class="logo-mark" aria-hidden="true">
+    <svg class="svg-ic" viewBox="0 0 24 24" fill="none">
+     <path d="M7.5 5.4c0-1.1 1.2-1.8 2.2-1.2l10.2 6.6c.9.6.9 1.8 0 2.4L9.7 19.8c-1 .6-2.2-.1-2.2-1.2V5.4z" fill="var(--accent)"/>
+     <circle cx="5" cy="18.5" r="1.8" fill="var(--gold)"/>
+    </svg>
+   </span>
+   <div>VIDE<span>VA</span></div>
+  </a>
+ </div>
 
- <nav class="nav" aria-label="ناوبری اصلی">
-  <button class="active" data-page="home">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-   <span>خانه</span>
-  </button>
-  <button data-page="explore">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg>
-   <span>کاوش</span>
-  </button>
-  <button data-page="channels">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-   <span>کانال‌ها</span>
-  </button>
-  <button data-page="notes">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-   <span>یادداشت‌ها</span>
-   <span class="nav-pill" id="navNotesBadge" hidden>0</span>
-  </button>
-  <button data-page="bookmarks">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-   <span>نشانک‌ها</span>
-  </button>
-  <button data-page="history">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-   <span>تاریخچه</span>
-  </button>
-  <button data-page="settings">
-   <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-   <span>تنظیمات</span>
-  </button>
- </nav>
-
- <div class="top-actions">
+ <div class="top-center">
   <div class="search-wrap">
    <svg class="svg-ic svg-ic-sm search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-   <input class="search" id="globalSearch" type="search" placeholder="جست‌وجو ( / )">
+   <input class="search" id="globalSearch" type="search" placeholder="جست‌وجو در ویدئوها و پوشه‌ها ( / )">
    <button class="search-clear" id="searchClear" type="button" hidden aria-label="پاک کردن">×</button>
   </div>
+ </div>
+
+ <div class="top-actions">
   <button class="icon-btn" id="installTopBtn" type="button" hidden title="نصب برنامه (PWA)">
    <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
   </button>
   <button class="icon-btn" id="shortcutsOpenBtn" type="button" title="راهنمای شورت‌کات‌ها ( ? )">?</button>
   <button class="icon-btn" id="quickModeBtn" type="button" title="تغییر حالت شب / روز تم فعلی ( d )"></button>
-  <button class="pick" id="pickFolderBtn" type="button" title="انتخاب پوشهٔ ویدئوها">
+  <button class="pick pick-top" id="pickFolderBtn" type="button" title="انتخاب پوشهٔ ویدئوها">
    <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
    <span>انتخاب پوشه</span>
   </button>
@@ -81,417 +57,510 @@
  </div>
 </header>
 
-<main>
- <div class="restore-bar" id="restoreBar" hidden>
-  <div class="restore-bar-info">
-   <svg class="svg-ic" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-   <span id="restoreBarText">پوشهٔ قبلی آمادهٔ بازیابی است.</span>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="primary" id="restoreFolderBtn" type="button">بازیابی با ۱ کلیک</button>
-   <button class="secondary" id="dismissRestoreBtn" type="button">بستن</button>
-  </div>
- </div>
+<div class="app-shell" id="appShell">
+ <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
- <!-- HOME -->
- <section class="page active" id="page-home">
-  <div class="hero">
-   <div class="hero-copy">
-    <div class="kicker">VIDEVA PWA · YOUR PERSONAL VIDEO SPACE</div>
-    <h1>همهٔ ویدئوهایت،<br>یک‌جا و مرتب.</h1>
-    <p>کتابخانهٔ شخصی تو برای تماشا، یادداشت‌برداری با نشانگر روی تایم‌لاین و کنترل سریع با شورت‌کات‌های ویمی — قابل نصب به‌صورت اپلیکیشن آفلاین.</p>
-    <div class="hero-actions">
-     <button class="primary" id="heroPrimaryAction" type="button">
-      <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      <span id="heroPrimaryLabel">انتخاب پوشهٔ ویدئوها</span>
-     </button>
-     <button class="secondary" id="heroNotesBtn" type="button">همهٔ یادداشت‌ها</button>
-     <button class="secondary" id="heroShortcuts" type="button">شورت‌کات‌ها (?)</button>
-    </div>
-   </div>
-   <div class="hero-stats">
-    <div class="stat-box"><div class="stat-val" id="statVideos">۰</div><div class="stat-lbl">ویدئو</div></div>
-    <div class="stat-box"><div class="stat-val" id="statChannels">۰</div><div class="stat-lbl">کانال</div></div>
-    <div class="stat-box"><div class="stat-val" id="statNotes">۰</div><div class="stat-lbl">یادداشت</div></div>
-   </div>
-  </div>
+ <aside class="app-sidebar" id="appSidebar" aria-label="سایدبار ناوبری">
+  <div class="sb-scroll">
+   <nav class="sb-group">
+    <button class="sb-item active" data-page="home" title="خانه (gh)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+     <span class="sb-label">خانه</span>
+    </button>
+    <button class="sb-item" data-page="explore" title="کاوش ویدئوها (ge)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/></svg>
+     <span class="sb-label">کاوش</span>
+    </button>
+    <button class="sb-item" data-page="channels" title="پوشه‌ها (gc)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+     <span class="sb-label">پوشه‌ها</span>
+    </button>
+   </nav>
 
-  <section class="section">
-   <div class="section-head">
-    <div><h2>از همین‌جا ادامه بده</h2><p>آخرین ویدئوهایی که در حال تماشا بودی</p></div>
-    <button class="text-link" data-page="history" type="button">تاریخچه کامل ←</button>
-   </div>
-   <div class="shelf" id="continueShelf"></div>
-  </section>
+   <div class="sb-divider"></div>
+   <div class="sb-section-title">کتابخانهٔ من</div>
 
-  <section class="section">
-   <div class="section-head">
-    <div><h2>کانال‌های تو</h2><p>هر زیرپوشه، یک کانال اختصاصی با ویدئوهای خودش</p></div>
-    <button class="text-link" data-page="channels" type="button">همهٔ کانال‌ها ←</button>
-   </div>
-   <div class="channel-grid" id="homeChannels"></div>
-  </section>
+   <nav class="sb-group">
+    <button class="sb-item" data-page="bookmarks" title="تماشای بعدی (gw)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+     <span class="sb-label">تماشای بعدی</span>
+     <span class="sb-pill" id="navWatchLaterBadge" hidden>0</span>
+    </button>
+    <button class="sb-item" data-page="notes" title="همهٔ یادداشت‌ها (gn)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+     <span class="sb-label">یادداشت‌ها</span>
+     <span class="sb-pill" id="navNotesBadge" hidden>0</span>
+    </button>
+    <button class="sb-item" data-page="history" title="تاریخچهٔ تماشا (gt)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+     <span class="sb-label">تاریخچه</span>
+    </button>
+    <button class="sb-item" data-page="settings" title="تنظیمات و تم‌ها (gs)">
+     <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+     <span class="sb-label">تنظیمات</span>
+    </button>
+   </nav>
 
-  <section class="section">
-   <div class="section-head">
-    <div><h2>تازه‌ها در کتابخانه</h2><p>مروری سریع بر ویدئوهای پوشهٔ انتخاب‌شده</p></div>
-    <button class="text-link" data-page="explore" type="button">کاوش همه ←</button>
-   </div>
-   <div class="shelf" id="homeVideos"></div>
-  </section>
- </section>
-
- <!-- EXPLORE -->
- <section class="page" id="page-explore">
-  <div class="page-head-row">
-   <div><h1 class="page-title">کاوش ویدئوها</h1><p class="page-desc" id="exploreCount">در تمام ویدئوها و کانال‌ها جست‌وجو و فیلتر کن.</p></div>
-  </div>
-  <div class="toolbar">
-   <div class="filter-group" id="formatFilters">
-    <button class="chip active" data-ext="all" type="button">همه فرمت‌ها</button>
-    <button class="chip" data-ext="mp4" type="button">MP4</button>
-    <button class="chip" data-ext="webm" type="button">WEBM</button>
-    <button class="chip" data-ext="mkv" type="button">MKV</button>
-    <button class="chip" data-ext="mov" type="button">MOV / M4V</button>
-   </div>
-   <div class="filter-group">
-    <select class="select-ui" id="channelFilter" aria-label="فیلتر کانال"><option value="all">همهٔ کانال‌ها</option></select>
-    <select class="select-ui" id="sortSelect" aria-label="مرتب‌سازی">
-     <option value="name">مرتب‌سازی: نام فایل</option>
-     <option value="duration-desc">طولانی‌ترین ویدئو</option>
-     <option value="duration-asc">کوتاه‌ترین ویدئو</option>
-     <option value="progress">بیشترین پیشرفت تماشا</option>
-    </select>
+   <div id="sidebarFoldersSection" hidden>
+    <div class="sb-divider"></div>
+    <div class="sb-section-title">پوشه‌های من</div>
+    <div class="sb-group" id="sidebarFoldersList"></div>
+    <button class="sb-item sb-more-btn" id="sidebarFoldersMoreBtn" type="button" hidden>
+     <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+     <span class="sb-label">نمایش پوشه‌های بیشتر</span>
+    </button>
    </div>
   </div>
-  <div class="shelf" id="exploreVideos"></div>
- </section>
 
- <!-- CHANNELS -->
- <section class="page" id="page-channels">
-  <div class="page-head-row">
-   <div><h1 class="page-title">کانال‌های من</h1><p class="page-desc">پوشه‌های ویدئویی تو، هرکدام با مجموعهٔ مرتب‌شده و کاور اختصاصی.</p></div>
-  </div>
-  <div class="channel-grid" id="allChannels"></div>
- </section>
-
- <!-- SINGLE CHANNEL -->
- <section class="page" id="page-channel">
-  <div class="back-row"><button class="back" id="channelBackBtn" type="button">→ بازگشت به کانال‌ها</button></div>
-  <div class="channel-banner">
-   <div><h1 id="channelHeading">نام کانال</h1><p id="channelDescription"></p></div>
-   <button class="primary" id="playChannelAll" type="button">
-    <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-    <span>پخش پشت‌سرهم کانال</span>
+  <div class="sb-foot">
+   <button class="sb-item sb-swap-btn" id="sidebarSwapBtn" type="button" title="جابه‌جایی سایدبار به راست / چپ">
+    <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+    <span class="sb-label" id="sidebarSwapLabel">انتقال سایدبار به چپ</span>
    </button>
   </div>
-  <div class="shelf" id="channelVideos"></div>
- </section>
+ </aside>
 
- <!-- ALL NOTES -->
- <section class="page" id="page-notes">
-  <div class="page-head-row">
-   <div>
-    <h1 class="page-title">همهٔ یادداشت‌های من</h1>
-    <p class="page-desc" id="allNotesSummary">تمام نکته‌هایی که کنار ویدئوها ثبت کرده‌ای؛ با یک کلیک روی تایم‌استمپ به همان ثانیه بپر.</p>
+ <main>
+  <div class="restore-bar" id="restoreBar" hidden>
+   <div class="restore-bar-info">
+    <svg class="svg-ic" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span id="restoreBarText">پوشهٔ قبلی آمادهٔ بازیابی است.</span>
    </div>
-   <button class="secondary" id="exportAllNotesBtn" type="button">خروجی همهٔ یادداشت‌ها (.md)</button>
-  </div>
-  <div class="toolbar">
-   <div class="filter-group" style="flex:1">
-    <input class="input-ui" id="notesSearch" type="search" placeholder="جست‌وجو در متن یادداشت‌ها یا نام ویدئو...">
-   </div>
-   <div class="filter-group">
-    <select class="select-ui" id="notesChannelFilter"><option value="all">همهٔ کانال‌ها</option></select>
-    <select class="select-ui" id="notesSort">
-     <option value="recent">جدیدترین یادداشت</option>
-     <option value="count">بیشترین تعداد یادداشت</option>
-     <option value="title">نام ویدئو</option>
-    </select>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="primary" id="restoreFolderBtn" type="button">بازیابی با ۱ کلیک</button>
+    <button class="secondary" id="dismissRestoreBtn" type="button">بستن</button>
    </div>
   </div>
-  <div class="all-notes-grid" id="allNotesContainer"></div>
- </section>
 
- <!-- BOOKMARKS -->
- <section class="page" id="page-bookmarks">
-  <div class="page-head-row"><div><h1 class="page-title">نشانک‌های من</h1><p class="page-desc">ویدئوهایی که برای تماشای دوباره یا بعداً نشان کرده‌ای.</p></div></div>
-  <div class="shelf" id="bookmarkVideos"></div>
- </section>
-
- <!-- HISTORY -->
- <section class="page" id="page-history">
-  <div class="page-head-row">
-   <div><h1 class="page-title">تاریخچهٔ تماشا</h1><p class="page-desc">ویدئوهایی که اخیراً دیده‌ای و درصد پیشرفت هرکدام.</p></div>
-   <button class="secondary" id="clearHistoryQuick" type="button">پاک‌کردن تاریخچه</button>
-  </div>
-  <div class="shelf" id="historyVideos"></div>
- </section>
-
- <!-- SETTINGS -->
- <section class="page" id="page-settings">
-  <div class="page-head-row">
-   <div><h1 class="page-title">تنظیمات و شخصی‌سازی</h1><p class="page-desc">تم‌های شب/روز، نصب PWA، تراکم ترمینالی و تنظیمات پلیر.</p></div>
-  </div>
-  <div class="settings-grid">
-   <div class="settings-card">
-    <div class="settings-head">
-     <div>
-      <h2>نصب به‌عنوان اپلیکیشن (PWA) و کارکرد آفلاین</h2>
-      <p class="card-desc" id="pwaStatusDesc">روی لینک گیت‌هاب‌پیجز می‌توانی VIDEVA را مثل یک برنامهٔ بومی روی دسکتاپ یا موبایل نصب کنی.</p>
-     </div>
-     <button class="primary" id="installSettingsBtn" type="button" hidden>نصب اپلیکیشن VIDEVA</button>
-    </div>
-   </div>
-
-   <div class="settings-card">
-    <div class="settings-head">
-     <div>
-      <h2>تم، حالت شب/روز و سبک نمایش</h2>
-      <p class="card-desc">دکمهٔ تغییر تم بالا فقط بین شب و روزِ تم انتخاب‌شده جابه‌جا می‌شود.</p>
-     </div>
-     <div class="seg-group" id="themeModeGroup">
-      <button class="seg-btn" data-mode="dark" type="button">🌙 حالت شب</button>
-      <button class="seg-btn" data-mode="light" type="button">☀️ حالت روز</button>
-     </div>
-    </div>
-    <div class="theme-grid" id="themeGrid"></div>
-    <div class="setting-rows" style="margin-top:20px">
-     <div class="setting-row">
-      <div class="setting-info"><strong>تراکم و چیدمان رابط کاربری</strong><span>بین فضای دلباز و جادار (پیش‌فرض) یا سبک فشرده و ترمینالی جابه‌جا شو</span></div>
-      <div class="seg-group" id="densityGroup">
-       <button class="seg-btn" data-val="spacious" type="button">✨ دلباز و جادار</button>
-       <button class="seg-btn" data-val="compact" type="button">⌨️ فشرده و ترمینالی</button>
-      </div>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>کاهش انیمیشن‌ها</strong><span>مناسب برای سیستم‌های سبک‌تر یا حذف حرکت‌های اضافی</span></div>
-      <label class="switch"><input type="checkbox" id="setReducedMotion"><span class="slider"></span></label>
-     </div>
-    </div>
-   </div>
-
-   <div class="settings-card">
-    <div class="settings-head">
-     <div><h2>تنظیمات ویدئو پلیر و زیرنویس</h2><p class="card-desc">کنترل دقیق رفتار پخش‌کننده، ارتفاع زیرنویس و یادداشت‌برداری.</p></div>
-    </div>
-    <div class="setting-rows">
-     <div class="setting-row">
-      <div class="setting-info"><strong>ادامهٔ خودکار از آخرین لحظه</strong><span>پخش از ثانیه‌ای که متوقف شده بود ادامه یابد</span></div>
-      <label class="switch"><input type="checkbox" id="setAutoResume"><span class="slider"></span></label>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>پخش خودکار ویدئوی بعدی کانال</strong><span>شمارش معکوس ۵ ثانیه‌ای پس از پایان ویدئو</span></div>
-      <label class="switch"><input type="checkbox" id="setAutoNext"><span class="slider"></span></label>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>مکث خودکار ویدئو هنگام تایپ یادداشت</strong><span>با شروع نوشتن یادداشت، پخش خودکار متوقف شود</span></div>
-      <label class="switch"><input type="checkbox" id="setPauseOnNote"><span class="slider"></span></label>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>تولید خودکار بندانگشتی (Thumbnail)</strong><span>استخراج تصویر پیش‌نمایش واقعی از فریم ویدئوها</span></div>
-      <label class="switch"><input type="checkbox" id="setThumbnails"><span class="slider"></span></label>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>ارتفاع زیرنویس از پایین تصویر</strong><span>زیرنویس در پلیر در چه ارتفاعی نمایش داده شود</span></div>
-      <div class="seg-group" id="subOffsetGroup">
-       <button class="seg-btn" data-val="48" type="button">نزدیک پایین</button>
-       <button class="seg-btn" data-val="78" type="button">متوسط (بالاتر)</button>
-       <button class="seg-btn" data-val="118" type="button">خیلی بالا</button>
-      </div>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>اندازه فونت زیرنویس</strong><span>ابعاد متن زیرنویس روی ویدئو</span></div>
-      <div class="seg-group" id="subSizeGroup">
-       <button class="seg-btn" data-val="15" type="button">کوچک</button>
-       <button class="seg-btn" data-val="18" type="button">متوسط</button>
-       <button class="seg-btn" data-val="23" type="button">بزرگ</button>
-      </div>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>گام پرش به جلو و عقب (H / L)</strong><span>میزان جابه‌جایی زمان با دکمه‌ها، کیبورد و دبل‌کلیک</span></div>
-      <div class="seg-group" id="seekStepGroup">
-       <button class="seg-btn" data-val="5" type="button">۵ ثانیه</button>
-       <button class="seg-btn" data-val="10" type="button">۱۰ ثانیه</button>
-       <button class="seg-btn" data-val="15" type="button">۱۵ ثانیه</button>
-       <button class="seg-btn" data-val="30" type="button">۳۰ ثانیه</button>
-      </div>
-     </div>
-     <div class="setting-row">
-      <div class="setting-info"><strong>سرعت پخش پیش‌فرض</strong><span>سرعت اولیه هنگام شروع پخش ویدئوها</span></div>
-      <div class="seg-group" id="defaultSpeedGroup">
-       <button class="seg-btn" data-val="0.75" type="button">0.75x</button>
-       <button class="seg-btn" data-val="1" type="button">1x</button>
-       <button class="seg-btn" data-val="1.25" type="button">1.25x</button>
-       <button class="seg-btn" data-val="1.5" type="button">1.5x</button>
-       <button class="seg-btn" data-val="2" type="button">2x</button>
-      </div>
-     </div>
-    </div>
-   </div>
-
-   <div class="settings-card">
-    <div class="settings-head">
-     <div><h2>مدیریت داده‌ها و پشتیبان‌گیری</h2><p class="card-desc" id="storageSummary">نشانک‌ها، یادداشت‌ها و زمان تماشای ویدئوها به‌صورت محلی ذخیره می‌شوند.</p></div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px">
-     <button class="secondary" id="exportDataBtn" type="button">خروجی فایل پشتیبان (JSON)</button>
-     <button class="secondary" id="importDataBtn" type="button">بازیابی از فایل پشتیبان</button>
-     <button class="danger-btn" id="clearHistoryBtn" type="button">پاک‌کردن تاریخچه</button>
-     <button class="danger-btn" id="resetAllBtn" type="button">بازنشانی کامل تنظیمات و داده‌ها</button>
-    </div>
-   </div>
-  </div>
- </section>
-
- <!-- PLAYER -->
- <section class="page" id="page-player">
-  <div class="player-page" id="playerPageWrap">
-   <div class="player-topline">
-    <div class="playing-label">
-     <span class="playing-dot"></span><span>در حال پخش</span>
-     <span class="playing-context" id="playingContext">از کتابخانهٔ VIDEVA</span>
-    </div>
-    <div class="player-topline-actions">
-     <button class="secondary" id="toggleNotesQuickBtn" type="button" title="یادداشت سریع (N)">
-      <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      <span>یادداشت سریع (N)</span>
-     </button>
-     <button class="player-back" id="backToBrowse" type="button">← بازگشت به کتابخانه</button>
-    </div>
-   </div>
-
-   <div class="player-layout" id="playerLayout">
-    <div class="player-main">
-     <div class="vp-wrap vp-paused" id="vpWrap" tabindex="0">
-      <video id="player" preload="metadata" playsinline></video>
-      <div class="vp-subtitles" id="vpSubtitles" hidden><div class="vp-sub-box" id="vpSubBox" dir="auto"></div></div>
-
-      <div class="vp-top">
-       <div class="vp-top-info">
-        <div class="vp-top-title" id="vpTopTitle">ویدئو</div>
-        <div class="vp-top-sub"><span id="vpTopChannel">کانال</span><span class="vp-badge" id="vpResBadge" hidden>HD</span><span class="vp-badge" id="vpAbBadge" hidden>A-B</span></div>
-       </div>
-       <div class="vp-top-actions">
-        <button class="vp-btn" id="vpNoteHudBtn" type="button" title="یادداشت سریع (N)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-        <button class="vp-btn" id="vpShotBtn" type="button" title="عکسبرداری از فریم (S)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
-        <button class="vp-btn vp-btn-text" id="vpShortcutsBtn" type="button" title="شورت‌کات‌ها (?)">?</button>
-       </div>
-      </div>
-
-      <div class="vp-fs-note" id="vpFsNoteBox" hidden>
-       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:700">
-        <span>یادداشت در <span class="note-time-pill" id="fsNoteTime">00:00</span></span>
-        <button type="button" id="fsNoteCloseBtn" style="border:0;background:transparent;color:#fff;font-size:18px">×</button>
-       </div>
-       <textarea id="fsNoteInput" placeholder="یادداشتت را بنویس... (Enter ذخیره، Shift+Enter خط جدید، Esc بستن)"></textarea>
-      </div>
-
-      <div class="vp-center-play"><button class="vp-center-btn" id="vpCenterPlayBtn" type="button" aria-label="پخش یا مکث"></button></div>
-      <div class="vp-seek-flash left" id="vpFlashLeft">-10s</div>
-      <div class="vp-seek-flash right" id="vpFlashRight">+10s</div>
-      <div class="vp-hud-toast" id="vpHudToast"></div>
-
-      <div class="vp-overlay-card" id="vpErrorCard" hidden>
-       <h3>امکان پخش این فایل در مرورگر وجود ندارد</h3>
-       <p>احتمالاً کدک ویدئو یا صوت توسط مرورگر پشتیبانی نمی‌شود.</p>
-       <button class="primary" id="vpErrorNextBtn" type="button" hidden>رفتن به ویدئوی بعدی</button>
-      </div>
-
-      <div class="vp-overlay-card" id="vpNextCard" hidden>
-       <span class="vp-badge" style="font-size:12px">ویدئوی بعدی در صف</span>
-       <h3 id="vpNextTitle">عنوان ویدئوی بعدی</h3>
-       <p id="vpNextCountText">پخش خودکار تا ۵ ثانیه دیگر...</p>
-       <div style="display:flex;gap:10px;margin-top:4px">
-        <button class="primary" id="vpNextNowBtn" type="button">پخش همین الان</button>
-        <button class="secondary" id="vpNextCancelBtn" type="button" style="color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">لغو</button>
-       </div>
-      </div>
-
-      <div class="vp-bottom" dir="ltr">
-       <div class="vp-scrub" id="vpScrub">
-        <div class="vp-hover-tip" id="vpHoverTip">00:00</div>
-        <div class="vp-track">
-         <div class="vp-buf" id="vpBuf"></div>
-         <div class="vp-ab-range" id="vpAbRange" hidden></div>
-         <div class="vp-fill" id="vpFill"></div>
-         <div class="vp-note-markers" id="vpNoteMarkers"></div>
-        </div>
-        <div class="vp-thumb" id="vpThumb"></div>
-       </div>
-
-       <div class="vp-row">
-        <div class="vp-group">
-         <button class="vp-btn" id="vpPlayBtn" type="button" title="پخش / مکث (Space)"></button>
-         <button class="vp-btn vp-hide-sm" id="vpPrevBtn" type="button" title="قبلی (Shift+P)"><svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-         <button class="vp-btn" id="vpBackBtn" type="button" title="عقب (H / ←)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-         <button class="vp-btn" id="vpFwdBtn" type="button" title="جلو (L / →)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
-         <button class="vp-btn vp-hide-sm" id="vpNextBtn" type="button" title="بعدی (Shift+N)"><svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-         <div class="vp-vol">
-          <button class="vp-btn" id="vpMuteBtn" type="button" title="صدا (M)"></button>
-          <input class="vp-vol-range" id="vpVolRange" type="range" min="0" max="1" step="0.02" value="1" aria-label="میزان صدا">
-         </div>
-         <div class="vp-time" id="vpTimeBtn" title="تغییر نمایش زمان باقی‌مانده">00:00 / 00:00</div>
-        </div>
-
-        <div class="vp-group">
-         <button class="vp-btn vp-btn-text vp-hide-sm" id="vpAbBtn" type="button" title="تکرار بازهٔ A-B (A)">A-B</button>
-         <button class="vp-btn vp-btn-text" id="vpSubBtn" type="button" title="زیرنویس (C)">CC</button>
-         <div class="vp-popover" id="vpSubMenu" hidden></div>
-         <button class="vp-btn vp-btn-text" id="vpSpeedBtn" type="button" title="سرعت ([ / ])">1x</button>
-         <div class="vp-popover" id="vpSpeedMenu" hidden></div>
-         <button class="vp-btn vp-hide-sm" id="vpLoopBtn" type="button" title="تکرار (R)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
-         <button class="vp-btn vp-hide-sm" id="vpPipBtn" type="button" title="تصویر در تصویر (P)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg></button>
-         <button class="vp-btn vp-hide-sm" id="vpTheaterBtn" type="button" title="تئاتر (T)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button>
-         <button class="vp-btn" id="vpFsBtn" type="button" title="تمام‌صفحه (F)"></button>
-        </div>
-       </div>
-      </div>
-     </div>
-
-     <h1 class="player-heading" id="playerTitle">ویدئو</h1>
-     <div class="player-meta-row">
-      <button class="player-channel-link" id="playerChannelLink" type="button">
-       <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-       <span id="playerChannelName">نام کانال</span><span>‹</span>
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+   <!-- Onboarding Hero (Automatically HIDDEN once videos are loaded!) -->
+   <div class="hero" id="homeHero">
+    <div class="hero-copy">
+     <div class="kicker">VIDEVA PWA · YOUR PERSONAL VIDEO SPACE</div>
+     <h1>همهٔ ویدئوهایت،<br>یک‌جا و مرتب.</h1>
+     <p>برای شروع، پوشهٔ ویدئوهایت را انتخاب کن یا مستقیم روی صفحه رها کن. یادداشت‌های تایم‌استمپ‌دار، زیرنویس اختصاصی و شورت‌کات‌های ویمی همیشه کنارت هستند.</p>
+     <div class="hero-actions">
+      <button class="primary" id="heroPrimaryAction" type="button">
+       <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+       <span>انتخاب پوشهٔ ویدئوها</span>
       </button>
-      <div class="player-sub" id="playerChannel"></div>
+      <button class="secondary" id="heroNotesBtn" type="button">یادداشت‌های قبلی</button>
+      <button class="secondary" id="heroShortcuts" type="button">شورت‌کات‌ها (?)</button>
      </div>
-     <div class="player-actions">
-      <button class="secondary" id="playerBookmark" type="button"></button>
-      <button class="secondary" id="restartVideo" type="button">پخش از ابتدا (gg)</button>
-      <button class="secondary" id="loadSubExternalBtn" type="button">افزودن زیرنویس (.srt / .vtt)</button>
+    </div>
+    <div class="hero-stats">
+     <div class="stat-box"><div class="stat-val" id="statNotes">۰</div><div class="stat-lbl">یادداشت</div></div>
+     <div class="stat-box"><div class="stat-val" id="statWatchLater">۰</div><div class="stat-lbl">تماشای بعدی</div></div>
+    </div>
+   </div>
+
+   <!-- YouTube-Style Folder Filter Chips (Shown after videos are loaded) -->
+   <div class="chips-bar" id="homeChips" hidden></div>
+
+   <!-- Continue Watching (Hidden until user has watched at least 1 video) -->
+   <section class="section" id="continueSection" hidden>
+    <div class="section-head">
+     <div><h2>از همین‌جا ادامه بده</h2><p>آخرین ویدئوهایی که در حال تماشا بودی</p></div>
+     <button class="text-link" data-page="history" type="button">تاریخچه کامل ←</button>
+    </div>
+    <div class="shelf" id="continueShelf"></div>
+   </section>
+
+   <!-- Main YouTube-like Video Feed -->
+   <section class="section" id="homeVideosSection" hidden>
+    <div class="section-head">
+     <div><h2 id="homeVideosHeading">جدیدترین ویدئوها</h2><p id="homeVideosSub">برای باز کردن در تب جدید از Ctrl + کلیک یا آیکون ↗ استفاده کن</p></div>
+     <button class="text-link" data-page="explore" type="button">فیلتر و مرتب‌سازی ←</button>
+    </div>
+    <div class="shelf" id="homeVideos"></div>
+   </section>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="page" id="page-explore">
+   <div class="page-head-row">
+    <div><h1 class="page-title">کاوش ویدئوها</h1><p class="page-desc" id="exploreCount">در تمام ویدئوها و پوشه‌ها جست‌وجو و فیلتر کن.</p></div>
+   </div>
+   <div class="toolbar">
+    <div class="filter-group" id="formatFilters">
+     <button class="chip active" data-ext="all" type="button">همه فرمت‌ها</button>
+     <button class="chip" data-ext="mp4" type="button">MP4</button>
+     <button class="chip" data-ext="webm" type="button">WEBM</button>
+     <button class="chip" data-ext="mkv" type="button">MKV</button>
+     <button class="chip" data-ext="mov" type="button">MOV / M4V</button>
+    </div>
+    <div class="filter-group">
+     <select class="select-ui" id="channelFilter" aria-label="فیلتر پوشه"><option value="all">همهٔ پوشه‌ها</option></select>
+     <select class="select-ui" id="sortSelect" aria-label="مرتب‌سازی">
+      <option value="name">مرتب‌سازی: نام فایل</option>
+      <option value="duration-desc">طولانی‌ترین ویدئو</option>
+      <option value="duration-asc">کوتاه‌ترین ویدئو</option>
+      <option value="progress">بیشترین پیشرفت تماشا</option>
+     </select>
+    </div>
+   </div>
+   <div class="shelf" id="exploreVideos"></div>
+  </section>
+
+  <!-- FOLDERS -->
+  <section class="page" id="page-channels">
+   <div class="page-head-row">
+    <div><h1 class="page-title">پوشه‌های من</h1><p class="page-desc">زیرپوشه‌های ویدئویی تو، هرکدام با مجموعهٔ مرتب‌شده و کاور اختصاصی.</p></div>
+   </div>
+   <div class="channel-grid" id="allChannels"></div>
+  </section>
+
+  <!-- SINGLE FOLDER -->
+  <section class="page" id="page-channel">
+   <div class="back-row"><button class="back" id="channelBackBtn" type="button">→ بازگشت به پوشه‌ها</button></div>
+   <div class="channel-banner">
+    <div><h1 id="channelHeading">نام پوشه</h1><p id="channelDescription"></p></div>
+    <button class="primary" id="playChannelAll" type="button">
+     <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+     <span>پخش پشت‌سرهم پوشه</span>
+    </button>
+   </div>
+   <div class="shelf" id="channelVideos"></div>
+  </section>
+
+  <!-- ALL NOTES -->
+  <section class="page" id="page-notes">
+   <div class="page-head-row">
+    <div>
+     <h1 class="page-title">همهٔ یادداشت‌های من</h1>
+     <p class="page-desc" id="allNotesSummary">تمام نکته‌هایی که کنار ویدئوها ثبت کرده‌ای؛ با یک کلیک روی تایم‌استمپ به همان ثانیه بپر.</p>
+    </div>
+    <button class="secondary" id="exportAllNotesBtn" type="button">خروجی همهٔ یادداشت‌ها (.md)</button>
+   </div>
+   <div class="toolbar">
+    <div class="filter-group" style="flex:1">
+     <input class="input-ui" id="notesSearch" type="search" placeholder="جست‌وجو در متن یادداشت‌ها یا نام ویدئو...">
+    </div>
+    <div class="filter-group">
+     <select class="select-ui" id="notesChannelFilter"><option value="all">همهٔ پوشه‌ها</option></select>
+     <select class="select-ui" id="notesSort">
+      <option value="recent">جدیدترین یادداشت</option>
+      <option value="count">بیشترین تعداد یادداشت</option>
+      <option value="title">نام ویدئو</option>
+     </select>
+    </div>
+   </div>
+   <div class="all-notes-grid" id="allNotesContainer"></div>
+  </section>
+
+  <!-- WATCH LATER -->
+  <section class="page" id="page-bookmarks">
+   <div class="page-head-row"><div><h1 class="page-title">تماشای بعدی</h1><p class="page-desc">ویدئوهایی که برای تماشا در زمان دیگر به صفِ «بعداً» اضافه کرده‌ای.</p></div></div>
+   <div class="shelf" id="bookmarkVideos"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="page-history">
+   <div class="page-head-row">
+    <div><h1 class="page-title">تاریخچهٔ تماشا</h1><p class="page-desc">ویدئوهایی که اخیراً دیده‌ای و درصد پیشرفت هرکدام.</p></div>
+    <button class="secondary" id="clearHistoryQuick" type="button">پاک‌کردن تاریخچه</button>
+   </div>
+   <div class="shelf" id="historyVideos"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="page-settings">
+   <div class="page-head-row">
+    <div><h1 class="page-title">تنظیمات و شخصی‌سازی</h1><p class="page-desc">مدیریت پوشهٔ کتابخانه، تعداد ستون کارت‌ها، تم‌های شب/روز و تنظیمات پلیر.</p></div>
+   </div>
+   <div class="settings-grid">
+    <!-- Library & Folder Picker (Moved neatly into Settings!) -->
+    <div class="settings-card">
+     <div class="settings-head" style="margin-bottom:0">
+      <div>
+       <h2>کتابخانه و پوشهٔ ویدئوها</h2>
+       <p class="card-desc" id="librarySettingsDesc">هنوز پوشه‌ای انتخاب نشده. پوشهٔ اصلی ویدئوهایت را انتخاب کن یا روی صفحه رها کن.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+       <button class="primary" id="settingsPickFolderBtn" type="button">انتخاب / تغییر پوشهٔ ویدئوها</button>
+      </div>
      </div>
     </div>
 
-    <aside class="player-side" id="playerSide">
-     <div class="side-tabs">
-      <button class="side-tab active" data-side-tab="playlist" type="button"><span>لیست پخش</span><span class="side-badge" id="sideCount">0</span></button>
-      <button class="side-tab" data-side-tab="notes" type="button"><span>یادداشت‌ها</span><span class="side-badge" id="notesCount">0</span></button>
+    <!-- PWA Status -->
+    <div class="settings-card">
+     <div class="settings-head" style="margin-bottom:0">
+      <div>
+       <h2>نصب به‌عنوان اپلیکیشن (PWA) و کارکرد آفلاین</h2>
+       <p class="card-desc" id="pwaStatusDesc">روی لینک گیت‌هاب‌پیجز می‌توانی VIDEVA را مثل یک برنامهٔ بومی روی دسکتاپ یا موبایل نصب کنی.</p>
+      </div>
+      <button class="primary" id="installSettingsBtn" type="button" hidden>نصب اپلیکیشن VIDEVA</button>
      </div>
-     <div class="side-pane" id="sidePlaylistPane"><div class="side-list" id="relatedVideos"></div></div>
-     <div class="side-pane" id="sideNotesPane" hidden>
-      <div class="note-composer">
-       <div class="note-comp-top">
-        <span style="font-weight:700;color:var(--text-strong)">یادداشت لحظه‌ای</span>
-        <button class="note-time-pill" id="noteTimeBadge" type="button" title="به‌روزرسانی به ثانیه فعلی">00:00 ↻</button>
+    </div>
+
+    <!-- Layout, Grid Columns, Sidebar & Themes -->
+    <div class="settings-card">
+     <div class="settings-head">
+      <div>
+       <h2>ظاهر، چیدمان کارت‌ها و تم</h2>
+       <p class="card-desc">دکمهٔ تغییر تم بالا فقط بین شب و روزِ تم انتخاب‌شده جابه‌جا می‌شود.</p>
+      </div>
+      <div class="seg-group" id="themeModeGroup">
+       <button class="seg-btn" data-mode="dark" type="button">🌙 حالت شب</button>
+       <button class="seg-btn" data-mode="light" type="button">☀️ حالت روز</button>
+      </div>
+     </div>
+     <div class="theme-grid" id="themeGrid"></div>
+     <div class="setting-rows" style="margin-top:20px">
+      <div class="setting-row">
+       <div class="setting-info"><strong>تعداد کارت در هر ردیف (سبک نمایش)</strong><span>حالت پیش‌فرض ۳ ستونه با کارت‌های بزرگ شبیه یوتیوب است</span></div>
+       <div class="seg-group" id="gridColsGroup">
+        <button class="seg-btn" data-val="3" type="button">۳ ستون (یوتیوب)</button>
+        <button class="seg-btn" data-val="4" type="button">۴ ستون</button>
+        <button class="seg-btn" data-val="5" type="button">۵ ستون</button>
+        <button class="seg-btn" data-val="auto" type="button">خودکار</button>
        </div>
-       <textarea class="note-input" id="noteInput" placeholder="یادداشتت را راحت بنویس (کادر خودکار بزرگ می‌شود و نقطه طلایی روی تایم‌لاین می‌گذارد)..."></textarea>
-       <div class="note-comp-foot">
-        <label class="note-chk"><input type="checkbox" id="notePauseCheck"> <span>مکث حین تایپ</span></label>
-        <div style="display:flex;gap:7px">
-         <button class="secondary" id="exportNotesBtn" type="button" style="padding:5px 11px;font-size:11.5px">خروجی MD</button>
-         <button class="primary" id="saveNoteBtn" type="button" style="padding:5px 15px;font-size:12.5px">ثبت یادداشت</button>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>موقعیت سایدبار ناوبری</strong><span>انتخاب کن سایدبار به سبک یوتیوب در سمت راست باشد یا چپ</span></div>
+       <div class="seg-group" id="sidebarPositionGroup">
+        <button class="seg-btn" data-val="right" type="button">سمت راست</button>
+        <button class="seg-btn" data-val="left" type="button">سمت چپ</button>
+       </div>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>تراکم و حاشیه‌های رابط کاربری</strong><span>بین فضای دلباز و جادار (پیش‌فرض) یا سبک فشرده و ترمینالی جابه‌جا شو</span></div>
+       <div class="seg-group" id="densityGroup">
+        <button class="seg-btn" data-val="spacious" type="button">✨ دلباز و جادار</button>
+        <button class="seg-btn" data-val="compact" type="button">⌨️ فشرده و ترمینالی</button>
+       </div>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>کاهش انیمیشن‌ها</strong><span>مناسب برای سیستم‌های سبک‌تر یا حذف حرکت‌های اضافی</span></div>
+       <label class="switch"><input type="checkbox" id="setReducedMotion"><span class="slider"></span></label>
+      </div>
+     </div>
+    </div>
+
+    <!-- Player Settings -->
+    <div class="settings-card">
+     <div class="settings-head">
+      <div><h2>تنظیمات ویدئو پلیر و زیرنویس</h2><p class="card-desc">کنترل دقیق رفتار پخش‌کننده، ارتفاع زیرنویس و یادداشت‌برداری.</p></div>
+     </div>
+     <div class="setting-rows">
+      <div class="setting-row">
+       <div class="setting-info"><strong>ادامهٔ خودکار از آخرین لحظه</strong><span>پخش از ثانیه‌ای که متوقف شده بود ادامه یابد</span></div>
+       <label class="switch"><input type="checkbox" id="setAutoResume"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>پخش خودکار ویدئوی بعدی پوشه</strong><span>شمارش معکوس ۵ ثانیه‌ای پس از پایان ویدئو</span></div>
+       <label class="switch"><input type="checkbox" id="setAutoNext"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>مکث خودکار ویدئو هنگام تایپ یادداشت</strong><span>با شروع نوشتن یادداشت، پخش خودکار متوقف شود</span></div>
+       <label class="switch"><input type="checkbox" id="setPauseOnNote"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>تولید خودکار بندانگشتی (Thumbnail)</strong><span>استخراج تصویر پیش‌نمایش واقعی از فریم ویدئوها</span></div>
+       <label class="switch"><input type="checkbox" id="setThumbnails"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>ارتفاع زیرنویس از پایین تصویر</strong><span>زیرنویس در پلیر در چه ارتفاعی نمایش داده شود</span></div>
+       <div class="seg-group" id="subOffsetGroup">
+        <button class="seg-btn" data-val="48" type="button">نزدیک پایین</button>
+        <button class="seg-btn" data-val="78" type="button">متوسط (بالاتر)</button>
+        <button class="seg-btn" data-val="118" type="button">خیلی بالا</button>
+       </div>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>اندازه فونت زیرنویس</strong><span>ابعاد متن زیرنویس روی ویدئو</span></div>
+       <div class="seg-group" id="subSizeGroup">
+        <button class="seg-btn" data-val="15" type="button">کوچک</button>
+        <button class="seg-btn" data-val="18" type="button">متوسط</button>
+        <button class="seg-btn" data-val="23" type="button">بزرگ</button>
+       </div>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>گام پرش به جلو و عقب (H / L)</strong><span>میزان جابه‌جایی زمان با دکمه‌ها، کیبورد و دبل‌کلیک</span></div>
+       <div class="seg-group" id="seekStepGroup">
+        <button class="seg-btn" data-val="5" type="button">۵ ثانیه</button>
+        <button class="seg-btn" data-val="10" type="button">۱۰ ثانیه</button>
+        <button class="seg-btn" data-val="15" type="button">۱۵ ثانیه</button>
+        <button class="seg-btn" data-val="30" type="button">۳۰ ثانیه</button>
+       </div>
+      </div>
+      <div class="setting-row">
+       <div class="setting-info"><strong>سرعت پخش پیش‌فرض</strong><span>سرعت اولیه هنگام شروع پخش ویدئوها</span></div>
+       <div class="seg-group" id="defaultSpeedGroup">
+        <button class="seg-btn" data-val="0.75" type="button">0.75x</button>
+        <button class="seg-btn" data-val="1" type="button">1x</button>
+        <button class="seg-btn" data-val="1.25" type="button">1.25x</button>
+        <button class="seg-btn" data-val="1.5" type="button">1.5x</button>
+        <button class="seg-btn" data-val="2" type="button">2x</button>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <div class="settings-card">
+     <div class="settings-head">
+      <div><h2>مدیریت داده‌ها و پشتیبان‌گیری</h2><p class="card-desc" id="storageSummary">فهرست تماشای بعدی، یادداشت‌ها و زمان تماشا به‌صورت محلی ذخیره می‌شوند.</p></div>
+     </div>
+     <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="secondary" id="exportDataBtn" type="button">خروجی فایل پشتیبان (JSON)</button>
+      <button class="secondary" id="importDataBtn" type="button">بازیابی از فایل پشتیبان</button>
+      <button class="danger-btn" id="clearHistoryBtn" type="button">پاک‌کردن تاریخچه</button>
+      <button class="danger-btn" id="resetAllBtn" type="button">بازنشانی کامل تنظیمات و داده‌ها</button>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="page" id="page-player">
+   <div class="player-page" id="playerPageWrap">
+    <div class="player-topline">
+     <div class="playing-label">
+      <span class="playing-dot"></span><span>در حال پخش</span>
+      <span class="playing-context" id="playingContext">از کتابخانهٔ VIDEVA</span>
+     </div>
+     <div class="player-topline-actions">
+      <button class="secondary" id="toggleNotesQuickBtn" type="button" title="یادداشت سریع (N)">
+       <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+       <span>یادداشت سریع (N)</span>
+      </button>
+      <button class="player-back" id="backToBrowse" type="button">← بازگشت به کتابخانه</button>
+     </div>
+    </div>
+
+    <div class="player-layout" id="playerLayout">
+     <div class="player-main">
+      <div class="vp-wrap vp-paused" id="vpWrap" tabindex="0">
+       <video id="player" preload="metadata" playsinline></video>
+       <div class="vp-subtitles" id="vpSubtitles" hidden><div class="vp-sub-box" id="vpSubBox" dir="auto"></div></div>
+
+       <div class="vp-top">
+        <div class="vp-top-info">
+         <div class="vp-top-title" id="vpTopTitle">ویدئو</div>
+         <div class="vp-top-sub"><span id="vpTopChannel">پوشه</span><span class="vp-badge" id="vpResBadge" hidden>HD</span><span class="vp-badge" id="vpAbBadge" hidden>A-B</span></div>
+        </div>
+        <div class="vp-top-actions">
+         <button class="vp-btn" id="vpNoteHudBtn" type="button" title="یادداشت سریع (N)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+         <button class="vp-btn" id="vpShotBtn" type="button" title="عکسبرداری از فریم (S)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+         <button class="vp-btn vp-btn-text" id="vpShortcutsBtn" type="button" title="شورت‌کات‌ها (?)">?</button>
+        </div>
+       </div>
+
+       <div class="vp-fs-note" id="vpFsNoteBox" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:700">
+         <span>یادداشت در <span class="note-time-pill" id="fsNoteTime">00:00</span></span>
+         <button type="button" id="fsNoteCloseBtn" style="border:0;background:transparent;color:#fff;font-size:18px">×</button>
+        </div>
+        <textarea id="fsNoteInput" placeholder="یادداشتت را بنویس... (Enter ذخیره، Shift+Enter خط جدید، Esc بستن)"></textarea>
+       </div>
+
+       <div class="vp-center-play"><button class="vp-center-btn" id="vpCenterPlayBtn" type="button" aria-label="پخش یا مکث"></button></div>
+       <div class="vp-seek-flash left" id="vpFlashLeft">-10s</div>
+       <div class="vp-seek-flash right" id="vpFlashRight">+10s</div>
+       <div class="vp-hud-toast" id="vpHudToast"></div>
+
+       <div class="vp-overlay-card" id="vpErrorCard" hidden>
+        <h3>امکان پخش این فایل در مرورگر وجود ندارد</h3>
+        <p>احتمالاً کدک ویدئو یا صوت توسط مرورگر پشتیبانی نمی‌شود.</p>
+        <button class="primary" id="vpErrorNextBtn" type="button" hidden>رفتن به ویدئوی بعدی</button>
+       </div>
+
+       <div class="vp-overlay-card" id="vpNextCard" hidden>
+        <span class="vp-badge" style="font-size:12px">ویدئوی بعدی در صف</span>
+        <h3 id="vpNextTitle">عنوان ویدئوی بعدی</h3>
+        <p id="vpNextCountText">پخش خودکار تا ۵ ثانیه دیگر...</p>
+        <div style="display:flex;gap:10px;margin-top:4px">
+         <button class="primary" id="vpNextNowBtn" type="button">پخش همین الان</button>
+         <button class="secondary" id="vpNextCancelBtn" type="button" style="color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">لغو</button>
+        </div>
+       </div>
+
+       <div class="vp-bottom" dir="ltr">
+        <div class="vp-scrub" id="vpScrub">
+         <div class="vp-hover-tip" id="vpHoverTip">00:00</div>
+         <div class="vp-track">
+          <div class="vp-buf" id="vpBuf"></div>
+          <div class="vp-ab-range" id="vpAbRange" hidden></div>
+          <div class="vp-fill" id="vpFill"></div>
+          <div class="vp-note-markers" id="vpNoteMarkers"></div>
+         </div>
+         <div class="vp-thumb" id="vpThumb"></div>
+        </div>
+
+        <div class="vp-row">
+         <div class="vp-group">
+          <button class="vp-btn" id="vpPlayBtn" type="button" title="پخش / مکث (Space)"></button>
+          <button class="vp-btn vp-hide-sm" id="vpPrevBtn" type="button" title="قبلی (Shift+P)"><svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+          <button class="vp-btn" id="vpBackBtn" type="button" title="عقب (H / ←)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="vp-btn" id="vpFwdBtn" type="button" title="جلو (L / →)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+          <button class="vp-btn vp-hide-sm" id="vpNextBtn" type="button" title="بعدی (Shift+N)"><svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+          <div class="vp-vol">
+           <button class="vp-btn" id="vpMuteBtn" type="button" title="صدا (M)"></button>
+           <input class="vp-vol-range" id="vpVolRange" type="range" min="0" max="1" step="0.02" value="1" aria-label="میزان صدا">
+          </div>
+          <div class="vp-time" id="vpTimeBtn" title="تغییر نمایش زمان باقی‌مانده">00:00 / 00:00</div>
+         </div>
+
+         <div class="vp-group">
+          <button class="vp-btn vp-btn-text vp-hide-sm" id="vpAbBtn" type="button" title="تکرار بازهٔ A-B (A)">A-B</button>
+          <button class="vp-btn vp-btn-text" id="vpSubBtn" type="button" title="زیرنویس (C)">CC</button>
+          <div class="vp-popover" id="vpSubMenu" hidden></div>
+          <button class="vp-btn vp-btn-text" id="vpSpeedBtn" type="button" title="سرعت ([ / ])">1x</button>
+          <div class="vp-popover" id="vpSpeedMenu" hidden></div>
+          <button class="vp-btn vp-hide-sm" id="vpLoopBtn" type="button" title="تکرار (R)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+          <button class="vp-btn vp-hide-sm" id="vpPipBtn" type="button" title="تصویر در تصویر (P)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg></button>
+          <button class="vp-btn vp-hide-sm" id="vpTheaterBtn" type="button" title="تئاتر (T)"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button>
+          <button class="vp-btn" id="vpFsBtn" type="button" title="تمام‌صفحه (F)"></button>
+         </div>
         </div>
        </div>
       </div>
-      <div class="notes-list" id="notesList"></div>
+
+      <h1 class="player-heading" id="playerTitle">ویدئو</h1>
+      <div class="player-meta-row">
+       <button class="player-channel-link" id="playerChannelLink" type="button">
+        <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span id="playerChannelName">نام پوشه</span><span>‹</span>
+       </button>
+       <div class="player-sub" id="playerChannel"></div>
+      </div>
+      <div class="player-actions">
+       <button class="secondary" id="playerBookmark" type="button"></button>
+       <button class="secondary" id="restartVideo" type="button">پخش از ابتدا (gg)</button>
+       <button class="secondary" id="loadSubExternalBtn" type="button">افزودن زیرنویس (.srt / .vtt)</button>
+      </div>
      </div>
-    </aside>
+
+     <aside class="player-side" id="playerSide">
+      <div class="side-tabs">
+       <button class="side-tab active" data-side-tab="playlist" type="button"><span>ویدئوهای پوشه</span><span class="side-badge" id="sideCount">0</span></button>
+       <button class="side-tab" data-side-tab="notes" type="button"><span>یادداشت‌ها</span><span class="side-badge" id="notesCount">0</span></button>
+      </div>
+      <div class="side-pane" id="sidePlaylistPane"><div class="side-list" id="relatedVideos"></div></div>
+      <div class="side-pane" id="sideNotesPane" hidden>
+       <div class="note-composer">
+        <div class="note-comp-top">
+         <span style="font-weight:700;color:var(--text-strong)">یادداشت لحظه‌ای</span>
+         <button class="note-time-pill" id="noteTimeBadge" type="button" title="به‌روزرسانی به ثانیه فعلی">00:00 ↻</button>
+        </div>
+        <textarea class="note-input" id="noteInput" placeholder="یادداشتت را راحت بنویس (کادر خودکار بزرگ می‌شود و نقطه طلایی روی تایم‌لاین می‌گذارد)..."></textarea>
+        <div class="note-comp-foot">
+         <label class="note-chk"><input type="checkbox" id="notePauseCheck"> <span>مکث حین تایپ</span></label>
+         <div style="display:flex;gap:7px">
+          <button class="secondary" id="exportNotesBtn" type="button" style="padding:5px 11px;font-size:11.5px">خروجی MD</button>
+          <button class="primary" id="saveNoteBtn" type="button" style="padding:5px 15px;font-size:12.5px">ثبت یادداشت</button>
+         </div>
+        </div>
+       </div>
+       <div class="notes-list" id="notesList"></div>
+      </div>
+     </aside>
+    </div>
    </div>
-  </div>
- </section>
-</main>
+  </section>
+ </main>
+</div>
 
 <!-- Shortcuts Modal -->
 <div class="modal-backdrop" id="shortcutsModal" hidden>
@@ -513,23 +582,23 @@
    <div class="shortcut-item"><span>یادداشت سریع کنار ویدئو</span><span class="kbd">n</span></div>
    <div class="shortcut-item"><span>تکرار بازهٔ دلخواه A-B</span><span class="kbd">a</span></div>
    <div class="shortcut-item"><span>روشن / خاموش زیرنویس</span><span class="kbd">c</span></div>
-   <div class="shortcut-item"><span>نشانک‌گذاری</span><span class="kbd">b</span></div>
+   <div class="shortcut-item"><span>افزودن به تماشای بعدی</span><span class="kbd">b</span></div>
    <div class="shortcut-item"><span>قطع / وصل صدا</span><span class="kbd">m</span></div>
    <div class="shortcut-item"><span>تصویر در تصویر (PiP)</span><span class="kbd">p</span></div>
    <div class="shortcut-item"><span>تکرار کل ویدئو</span><span class="kbd">r</span></div>
    <div class="shortcut-item"><span>عکسبرداری PNG از فریم</span><span class="kbd">s</span></div>
    <div class="shortcut-item"><span>ویدئوی بعدی / قبلی</span><span class="kbd">Shift + n / p</span></div>
-   <div class="shortcut-item"><span>اول / انتهای ویدئو (۹۵٪)</span><span class="kbd">gg / G</span></div>
+   <div class="shortcut-item"><span>باز کردن ویدئو در تب جدید</span><span class="kbd">Ctrl + Click</span></div>
   </div>
-  <div class="modal-section-title">ناوبری سریع ویمی و Which-Key</div>
+  <div class="modal-section-title">ناوبری سریع ویمی و سایدبار</div>
   <div class="shortcuts-grid">
    <div class="shortcut-item"><span>باز کردن منوی Which-Key</span><span class="kbd">g</span></div>
    <div class="shortcut-item"><span>اسکرول نرم پایین / بالا</span><span class="kbd">j / k</span></div>
-   <div class="shortcut-item"><span>بالا / پایین کل صفحه</span><span class="kbd">gg / G</span></div>
+   <div class="shortcut-item"><span>باز و بسته کردن سایدبار</span><span class="kbd">\</span></div>
    <div class="shortcut-item"><span>تغییر شب / روز تم فعلی</span><span class="kbd">d</span></div>
-   <div class="shortcut-item"><span>خانه / کاوش / کانال‌ها</span><span class="kbd">gh / ge / gc</span></div>
-   <div class="shortcut-item"><span>همهٔ یادداشت‌ها</span><span class="kbd">gn</span></div>
-   <div class="shortcut-item"><span>نشانک / تاریخچه / تنظیمات</span><span class="kbd">gb / gt / gs</span></div>
+   <div class="shortcut-item"><span>خانه / کاوش / پوشه‌ها</span><span class="kbd">gh / ge / gc</span></div>
+   <div class="shortcut-item"><span>تماشای بعدی / یادداشت‌ها</span><span class="kbd">gw / gn</span></div>
+   <div class="shortcut-item"><span>تاریخچه / تنظیمات</span><span class="kbd">gt / gs</span></div>
    <div class="shortcut-item"><span>جست‌وجو / این راهنما</span><span class="kbd">/ و ?</span></div>
   </div>
  </div>

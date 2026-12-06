@@ -1,4 +1,4 @@
-const CACHE = "videva-pwa-v8";
+const CACHE = "videva-pwa-v10";
 const ASSETS = [
   "./",
   "./index.html",
@@ -37,6 +37,6 @@ self.addEventListener("fetch", e => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then(cached => cached || caches.match("./index.html")))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(cached => cached || caches.match("./index.html")))
   );
 });
